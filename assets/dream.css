@@ -1,0 +1,146 @@
+.keepsakes, #trinkets, #departure {
+  position: absolute;
+  padding: 0;
+  border: none;
+  background: transparent;
+  image-rendering: pixelated;
+}
+.keepsakes {
+  left: 61%; top: 66%; width: 5.8%; height: 10.3%;
+  cursor: pointer;
+}
+.keepsakes canvas { width: 100%; height: 100%; }
+.keepsakes:hover, .keepsakes:focus-visible { filter: drop-shadow(0 0 5px #ffc259); }
+#trinkets, #departure { inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#departure { z-index: 3; }
+#trinkets { z-index: 1; }
+.attic.dreaming .greeting, .attic.dreaming #explore { visibility: hidden; }
+.attic.dreaming { pointer-events: none; }
+.dreaming #departure { animation: approach 1.3s 2.7s ease-in both; transform-origin: 83% 66%; }
+@keyframes approach { to { transform: scale(2.15); } }
+.tapestry.ready, #letter-acorn.ready { animation: shimmer 1.65s ease-in-out infinite alternate; }
+@keyframes shimmer {
+  from { box-shadow: inset 0 0 12px #ffa83a38; }
+  to { background: #ffc06240; box-shadow: 0 0 18px #ffad43aa, inset 0 0 12px #ffc962; }
+}
+#letter-acorn { padding: 0; cursor: pointer; }
+#letter-hint { font-size: .9em; color: #914420; }
+#journal .pages { position: relative; padding-bottom: 60px; }
+#imprint { position: absolute; inset: auto 28px 16px; color: #854320; font-size: .85em; }
+#imprint canvas { width: 30px; vertical-align: middle; margin-right: 8px; image-rendering: pixelated; }
+#imprint.found { font-weight: bold; }
+#journal .revealed { color: #ac420e; text-shadow: 0 0 8px #ff922b; }
+#sixth p { font-size: .95em; }
+.flying-seal { position: absolute; top: 32%; left: 46%; width: 30px; image-rendering: pixelated; pointer-events: none; }
+#seals { display: flex; gap: 4px; justify-content: space-between; }
+#seals button { font-size: .85em; padding: 4px; }
+#seals canvas { display: block; margin: auto; width: 28px; image-rendering: pixelated; }
+#seals button:disabled { opacity: .45; }
+#secret canvas { float: right; width: 70px; image-rendering: pixelated; }
+#find-acorn { background: #773323; color: #ffe6b0; padding: 5px 12px; }
+#find-acorn:hover { background: #953f25; color: white; }
+#chest { width: 510px; }
+#ticket { width: 100%; margin: 18px 0 8px; }
+#collection, #chest summary, #transfer, #storage-warning { font-size: .9em; }
+#chest summary { cursor: pointer; margin-top: 15px; }
+#save-code { width: 100%; background: #1d0c19; color: #ffdcac; border: 1px solid #a86441; padding: 10px; }
+#melody { margin-top: 10px; width: 100%; }
+#transfer { color: #ffc476; }
+#dream {
+  color: #ffe2af;
+  padding: 0;
+  background: #241324;
+  margin: auto;
+  width: min(860px, 96vw, 146dvh);
+  max-width: 96vw;
+  max-height: 96dvh;
+  border: 3px solid #995233;
+  box-shadow: 0 0 0 4px #331621, 0 20px 70px #130b17b0;
+  font: 16px/1.5 system-ui, sans-serif;
+  user-select: none;
+}
+#dream::backdrop { background: #100819df; }
+#dream header, #pad, #interlude > div { display: flex; gap: 10px; align-items: center; justify-content: center; }
+#dream header { padding: 8px 15px; font-size: .9em; }
+#dream h2 { margin-right: auto; font-size: 1.15em; }
+#dream button { padding: 6px 10px; color: #ffe1b0; touch-action: manipulation; }
+#dream button:hover { color: #fff; background-color: #713741; }
+#dream .landscape { position: relative; }
+#world { display: block; width: 100%; touch-action: none; image-rendering: pixelated; }
+#score {
+  position: absolute;
+  top: 4%; left: 3%; right: 3%;
+  width: fit-content;
+  max-width: 94%;
+  background: #170f218c;
+  padding: 2px 6px;
+  font-variant-numeric: tabular-nums;
+  font-weight: bold;
+  color: #fff5d6;
+  text-shadow: 1px 2px #170f21;
+  pointer-events: none;
+}
+#interlude {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#1a0b252c, #150c22e3);
+  text-shadow: 1px 2px #270d20;
+  padding: 6%;
+  text-align: center;
+  overflow: auto;
+  align-content: center;
+}
+#interlude strong { font: bold clamp(20px, 3vw, 34px)/1.35 Georgia, serif; letter-spacing: .08em; }
+#interlude p { margin: 12px auto 24px; max-width: 32em; color: #fff2d0; }
+#interlude > div, #pad { flex-wrap: wrap; }
+#interlude button, #pad button {
+  background: #713338;
+  border: 2px solid #d38850;
+  box-shadow: inset 0 2px #ffa35240, 0 3px #190b19;
+  padding: 8px 17px;
+  min-height: 43px;
+  touch-action: none;
+}
+#interlude button:first-child, #pad button.lit, #pad button:active {
+  background: #ffca79;
+  color: #381526;
+  text-shadow: none;
+}
+#guide { color: #e4bc99; text-align: center; font-size: .93em; padding: 12px 14px; }
+#pad:not(:empty) { padding: 0 8px 14px; }
+#pad button { flex: 1; max-width: 180px; }
+#pad button.lit { box-shadow: 0 0 17px #ffc45f; }
+@media (max-width: 680px), (max-height: 550px) {
+  #dream { font-size: 14px; }
+  #dream header { gap: 2px; padding: 6px; }
+  #dream button { padding: 6px; }
+  #dream h2 { font-size: 1em; }
+  #pad, #interlude > div { gap: 6px; }
+  #interlude { padding: 10px; }
+  #interlude p { margin: 6px auto 10px; }
+  #interlude button, #pad button { padding: 6px; min-height: 42px; }
+  #interlude > div:has(:nth-child(4)) { display: grid; grid-template-columns: 1fr 1fr; }
+  #guide { padding: 7px; }
+  #score { font-size: 12px; }
+  #imprint { inset: auto 18px 12px; }
+  #chest { padding: 20px; }
+}
+@media (max-width: 680px) {
+  .attic.dreaming .room { animation: follow-train 2.5s 1.2s ease-in-out both; }
+  @keyframes follow-train { to { translate: -40% 0; } }
+}
+@media (max-width: 360px) {
+  #interlude { padding: 4px 8px; }
+  #interlude p { font-size: 13px; line-height: 1.35; margin: 4px auto; }
+  #interlude button { min-height: 36px; padding: 4px; }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  #dream { width: min(96vw, 162dvh); }
+  #dream .landscape { width: 73%; float: left; }
+  #dream #pad button { min-width: 40%; min-height: 36px; }
+  #dream #pad:has(:nth-child(2):last-child) button { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dreaming #departure, .tapestry.ready, #letter-acorn.ready { animation: none; }
+  .tapestry.ready { box-shadow: 0 0 18px #ffad43; }
+}

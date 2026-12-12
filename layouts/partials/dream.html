@@ -1,0 +1,36 @@
+<dialog id="chest" class="room-panel" aria-labelledby="chest-title">
+  <button class="shut" aria-label="关闭收藏盒">×</button>
+  <h2 id="chest-title">木质收藏盒</h2>
+  <canvas id="ticket" width="960" height="416" aria-label="我的阁楼旅行车票"></canvas>
+  <p id="collection"></p>
+  <p id="storage-warning" hidden>浏览器无法保存进度，请在离开前下载车票。</p>
+  <button id="melody" hidden>播放音乐盒</button>
+  <div class="room-actions">
+    <button id="download">下载车票</button>
+    <button id="upload">导入车票</button>
+  </div>
+  <input id="ticket-file" type="file" accept=".png,image/png" hidden>
+  <details>
+    <summary>使用存档码</summary>
+    <input id="save-code" aria-label="存档码" spellcheck="false" maxlength="120">
+    <div class="room-actions"><button id="copy-code">复制当前进度</button><button id="load-code">合并存档</button></div>
+  </details>
+  <small id="transfer" role="status"></small>
+</dialog>
+<dialog id="dream" aria-labelledby="dream-title">
+  <header>
+    <h2 id="dream-title">阁楼入梦之后</h2>
+    <button id="sound">声音</button>
+    <button id="pause">暂停</button>
+    <button id="leave">回阁楼</button>
+  </header>
+  <div class="landscape">
+    <canvas id="world" width="480" height="270" aria-label="梦境画面"></canvas>
+    <div id="score"></div>
+    <div id="interlude" hidden>
+      <strong></strong><p></p><div></div>
+    </div>
+  </div>
+  <p id="guide" role="status"></p>
+  <div id="pad"></div>
+</dialog>

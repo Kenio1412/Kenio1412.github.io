@@ -244,6 +244,10 @@ function play(effects, walk) {
   function animate(now) {
     const dt = Math.max(0, Math.min((now - lastFrame) / 1000, .05))
     lastFrame = now
+    if (attic.classList.contains('dreaming') || document.querySelector('#dream').open) {
+      frame = requestAnimationFrame(animate)
+      return
+    }
     time += dt
     effects.update(dt)
     walk.update(dt)

@@ -1,3 +1,5 @@
+import { setupDream } from './dream'
+
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const explorer = document.querySelector('#explorer')
 const journal = document.querySelector('#journal')
@@ -23,23 +25,27 @@ function prepareLetter() {
   save('last-light', document.documentElement.dataset.phase)
 }
 
-function prepareJournal() {
+function prepareJournal(dream) {
   const pages = [...journal.querySelectorAll('article')]
   const previous = journal.querySelector('#previous')
   const next = journal.querySelector('#next')
   const bookmark = journal.querySelector('#bookmark')
   let marked = Number(read('bookmark') || -1)
+  if (!Number.isInteger(marked) || marked < 0 || marked >= pages.length - 1) marked = -1
   let page = 0
+  let total = pages.length - 1
   function show(index) {
-    if (!pages[index]) return
+    if (!pages[index] || index >= total) return
     const direction = Math.sign(index - page)
     page = index
     pages.forEach((entry, i) => { entry.hidden = i !== page })
     previous.disabled = page === 0
-    next.disabled = page === pages.length - 1
+    total = dream.collect(page, marked) ? pages.length : pages.length - 1
+    next.disabled = page === total - 1
+    bookmark.hidden = page === pages.length - 1
     bookmark.setAttribute('aria-pressed', marked === page)
     bookmark.lastChild.textContent = marked === page ? '取下枫叶' : '夹上枫叶'
-    journal.querySelector('#folio').textContent = (page + 1) + ' / ' + pages.length
+    journal.querySelector('#folio').textContent = (page + 1) + ' / ' + total
     if (direction && !reduced.matches) {
       pages[page].animate([
         { opacity: .3, transform: 'perspective(600px) rotateY(' + direction * -60 + 'deg)' },
@@ -65,15 +71,16 @@ function prepareJournal() {
     if (Math.abs(delta) > 50) show(page - Math.sign(delta))
   }
   return () => {
-    show(pages[marked] ? marked : 0)
     journal.showModal()
+    show(pages[marked] ? marked : 0)
   }
 }
 
 export function setupControls(attic, effects) {
   const room = attic.querySelector('.room')
   const explore = attic.querySelector('#explore')
-  const openJournal = prepareJournal()
+  const dream = setupDream(room, effects, deskView)
+  const openJournal = prepareJournal(dream)
   prepareLetter()
   const weatherButtons = [...explorer.querySelectorAll('.weather-options button')]
   const weatherTitle = explorer.querySelector('h3')
@@ -155,11 +162,14 @@ export function setupControls(attic, effects) {
           effects.openWindow()
           toggle(action, effects.open, effects.open ? '关窗' : '开窗')
           break
-        case 'coffee': effects.coffee(); break
+        case 'coffee': effects.coffee(); dream.coffee(); break
         case 'journal': openJournal(); break
-        case 'letter': letter.showModal(); break
+        case 'letter':
+          if (button.closest('#explorer') || !dream.launch()) letter.showModal()
+          break
         case 'walk': effects.walk(); break
       }
+      dream.sync()
     }
   }
 }

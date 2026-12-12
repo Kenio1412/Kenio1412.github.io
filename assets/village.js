@@ -1,3 +1,5 @@
+import { engine } from './pixels'
+
 // The painting uses a fixed coordinate system. Clip the weather to the panes
 // so precipitation stays behind the frame, the flower pot and the cat.
 const panes = new Path2D(
@@ -46,6 +48,7 @@ function drawSash(ctx, opening) {
 }
 
 export function createVillage(canvas) {
+  const room = canvas.closest('.room')
   const ctx = canvas.getContext('2d')
   ctx.translate(-1140, 0)
   const drops = Array.from({length: 144}, () => ({
@@ -124,6 +127,15 @@ export function createVillage(canvas) {
     const step = Math.round(18 * age)
     const x = 1820 - step
     const y = 329 + Math.round(Math.sin(step / 20) * 3 + step / 6)
+    if (room.classList.contains('railway') && (phase === 'dark' || phase === 'midnight')) {
+      ctx.save()
+      ctx.translate(x, y + 4)
+      ctx.rotate(-.16)
+      ctx.scale(-.32, .32)
+      engine(ctx, 0, 0, t, ['rabbit', 'owl', 'fox'])
+      ctx.restore()
+      return
+    }
     ctx.fillStyle = '#492537'
     ctx.fillRect(x, y, 10, 4)
     ctx.fillRect(x + 2, y - 2, 6, 3)

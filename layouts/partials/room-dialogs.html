@@ -36,6 +36,22 @@
           {{ range $entry.lines }}<p>{{ . }}</p>{{ end }}
         </article>
       {{ end }}
+      <article id="sixth" hidden>
+        <h3>门后的阁楼</h3>
+        <section id="riddle">
+          <p>镜子里也有一间阁楼。门上有五个凹槽，旁边刻着一行小字。</p>
+          <p>星星听见雨的歌，羽毛落在心上，最后一片枫叶盖住了它。</p>
+          <div id="seals"></div>
+          <small id="lock" role="status">依照这句话，轻触五枚印记。</small>
+        </section>
+        <section id="secret" hidden>
+          <canvas width="48" height="24" aria-hidden="true"></canvas>
+          <p>原来我一直睡在自己的梦里。金钥匙只开一扇门，门藏在挂毯的橡果中。</p>
+          <p id="route-hint">把枫叶夹在第五页。深夜，开窗，关掉台灯，再轻触橡果。</p>
+          <button id="find-acorn">去找橡果 →</button>
+        </section>
+      </article>
+      <div id="imprint" aria-live="polite"></div>
     </div>
   </div>
   <div class="turn">
@@ -47,10 +63,11 @@
 
 <dialog class="stationery" id="letter" aria-labelledby="letter-title">
   <button class="shut" aria-label="收起信纸">×</button>
-  <img src="/images/acorn.png" alt="">
+  <button id="letter-acorn" aria-label="轻触橡果"><img src="/images/acorn.png" alt=""></button>
   <h2 id="letter-title">给来阁楼的你</h2>
   <p id="welcome"></p>
   <p>靠窗的位置给你留着。杯子旁边那两片枫叶，是我从一整个秋天里挑出来的。</p>
   <p>如果今天有些累，就陪我趴一会儿吧。等山那头的灯一盏盏亮起来，我们再出发。</p>
   <p class="signed">窗台上的橘猫</p>
+  <p id="letter-hint" hidden></p>
 </dialog>

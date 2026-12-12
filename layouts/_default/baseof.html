@@ -17,7 +17,7 @@
   {{ $script := resources.Get "blog.js" | minify | fingerprint }}
   <script src="{{ $script.RelPermalink }}" defer></script>
   {{ if .IsHome }}
-    {{ $roomStyle := resources.Get "room.css" | minify | fingerprint }}
+    {{ $roomStyle := slice (resources.Get "room.css") (resources.Get "dream.css") | resources.Concat "attic.css" | minify | fingerprint }}
     <link rel="stylesheet" href="{{ $roomStyle.RelPermalink }}">
     {{ $room := resources.Get "room.js" | js.Build (dict "minify" true) | fingerprint }}
     <script src="{{ $room.RelPermalink }}" defer></script>
