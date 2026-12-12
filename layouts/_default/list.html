@@ -1,0 +1,29 @@
+{{ define "main" }}
+  <section class="page">
+    <h1>{{ .Title }}</h1>
+    <nav class="filters" aria-label="浏览文章">
+      <a href="/posts/" {{ if eq .Section "posts" }}aria-current="page"{{ end }}>全部文章</a>
+      <a href="/categories/" {{ if eq .Section "categories" }}aria-current="page"{{ end }}>分类</a>
+      <a href="/tags/" {{ if eq .Section "tags" }}aria-current="page"{{ end }}>标签</a>
+    </nav>
+    {{ if eq .Kind "taxonomy" }}
+      {{ if .Data.Terms }}
+        <ul class="terms">
+          {{ range .Data.Terms.Alphabetical }}
+            <li><a href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <small>{{ .Count }}</small></a></li>
+          {{ end }}
+        </ul>
+      {{ else }}
+        {{ partial "empty.html" (printf "还没有%s" .Title) }}
+      {{ end }}
+    {{ else }}
+      {{ if eq .Section "posts" }}
+        <search hidden>
+          <input id="search" type="search" placeholder="搜索文章" aria-label="搜索文章" autocomplete="off">
+          <p role="status"></p>
+        </search>
+      {{ end }}
+      {{ partial "entries.html" .RegularPages.ByDate.Reverse }}
+    {{ end }}
+  </section>
+{{ end }}

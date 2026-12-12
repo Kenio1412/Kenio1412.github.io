@@ -1,0 +1,21 @@
+baseURL = "https://kenio1412.github.io/"
+title = "Kenio's Room"
+defaultContentLanguage = "zh-cn"
+hasCJKLanguage = true
+enableRobotsTXT = true
+timeZone = "Asia/Shanghai"
+
+[params]
+  author = "Kenio"
+  github = "https://github.com/Kenio1412"
+  description = "你好，我是 Kenio。欢迎来到我的秋日阁楼。"
+
+[taxonomies]
+  tag = "tags"
+  category = "categories"
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[markup.highlight]
+  style = "dracula"

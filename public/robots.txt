@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://Kenio1412.github.io/sitemap.xml

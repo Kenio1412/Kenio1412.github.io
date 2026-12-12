@@ -1,0 +1,5 @@
+{{- $index := slice -}}
+{{- range where site.RegularPages "Section" "posts" -}}
+  {{- $index = $index | append (dict "path" .RelPermalink "title" .Title "body" .Plain "tags" .Params.tags "categories" .Params.categories) -}}
+{{- end -}}
+{{- $index | jsonify -}}

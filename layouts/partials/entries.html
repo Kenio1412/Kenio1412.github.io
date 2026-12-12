@@ -1,0 +1,14 @@
+{{ if . }}
+  <ul class="entries">
+    {{ range . }}
+      <li>
+        <a href="{{ .RelPermalink }}">
+          <span>{{ .Title }}</span>
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+        </a>
+      </li>
+    {{ end }}
+  </ul>
+{{ else }}
+  {{ partial "empty.html" "还没有文章" }}
+{{ end }}

@@ -1,0 +1,9 @@
+{{ define "main" }}
+  <article class="page">
+    <h1>{{ .Title }}</h1>
+    <div class="prose">
+      {{ if .Content }}{{ .Content }}{{ else }}<p>{{ site.Params.description }}</p>{{ end }}
+      <a href="{{ site.Params.github }}">GitHub ↗</a>
+    </div>
+  </article>
+{{ end }}
