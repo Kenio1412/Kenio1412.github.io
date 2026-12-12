@@ -1,5 +1,8 @@
 import { createCat } from './cat'
 import { lightRoom } from './lighting'
+import { createAmbience } from './ambience'
+import { setupControls } from './room-controls'
+import { createWalk } from './pawprints'
 
 const attic = document.querySelector('.attic')
 const room = attic.querySelector('.room')
@@ -10,8 +13,8 @@ const width = 1983
 const height = 793
 const random = (min, max) => min + Math.random() * (max - min)
 
-function play() {
-  const cat = createCat(room, scene)
+function play(effects, walk) {
+  const cat = createCat(room, scene, effects, walk)
   const events = new AbortController()
   const options = { passive: true, signal: events.signal }
   const leaves = []
@@ -21,6 +24,7 @@ function play() {
   let time = 0
   let frame
   let lastFrame = performance.now()
+  let lastLeaf = 0
 
   function resize() {
     const bounds = room.getBoundingClientRect()
@@ -39,6 +43,9 @@ function play() {
   resize()
   const observer = new ResizeObserver(resize)
   observer.observe(attic)
+  room.addEventListener('transitionend', event => {
+    if (event.target === room && event.propertyName === 'left') resize()
+  }, options)
 
   function seed(leaf) {
     leaf.x = random(Math.max(1140, left + 20), right - 24)
@@ -116,6 +123,7 @@ function play() {
     const length = Math.hypot(dx, dy)
     if (!length) return
     const speed = length * 1000 / Math.max(12, pointer.at - previous.at)
+    if (Math.abs(pointer.x - 1005) < 110 && pointer.y > 400 && pointer.y < 570) effects.blow(dx)
     if (held && speed > 950) release(dx / length * 265, dy / length * 200 - 80)
     trackCircle(pointer)
     for (const leaf of leaves) {
@@ -144,8 +152,17 @@ function play() {
   attic.addEventListener('pointercancel', leave, options)
   window.addEventListener('blur', leave, options)
   window.addEventListener('scroll', leave, options)
+  room.querySelector('.sash').addEventListener('click', event => {
+    if (held && event.detail) event.preventDefault()
+  }, { capture: true, signal: events.signal })
   attic.addEventListener('click', event => {
-    if (event.target.closest('button, h1, p') || !window.getSelection().isCollapsed) return
+    if (event.target.closest('.cup') && held) {
+      effects.splash()
+      seed(held)
+      held = null
+      return
+    }
+    if (!event.detail || event.target.closest('button:not(.sash), h1, p') || !window.getSelection().isCollapsed) return
     const point = localPoint(event)
     const caught = held
     release(random(-80, 80), -455)
@@ -192,7 +209,7 @@ function play() {
       const pile = leaf.x < 1460 ? 1250 : 1680
       leaf.vx += (pile + 38 * Math.cos(leaf.phase) - leaf.x) * 3 * dt
     }
-    leaf.x += (leaf.vx + breeze * 43 - 8) * dt
+    leaf.x += (leaf.vx + breeze * 43 - 8 - effects.wind * (68 + 36 * breeze)) * dt
     leaf.y += (leaf.vy + leaf.speed * (night ? .75 : 1) + breeze * 12) * dt
     leaf.angle += leaf.spin * dt
     leaf.vx *= Math.exp(-2.2 * dt)
@@ -205,6 +222,11 @@ function play() {
     if (leaf.y < -40) {
       leaf.y = -40
       leaf.vy = 0
+    }
+    if (lastY < 567 && leaf.y >= 567 && leaf.x > 976 && leaf.x < 1051) {
+      effects.splash()
+      seed(leaf)
+      return
     }
     if (pointer && !held && time >= leaf.freeAt && leaf.y >= lastY &&
         Math.abs(leaf.x - pointer.x) < 35 && Math.abs(leaf.y - pointer.y + 15) < 21) {
@@ -223,12 +245,21 @@ function play() {
     const dt = Math.max(0, Math.min((now - lastFrame) / 1000, .05))
     lastFrame = now
     time += dt
+    effects.update(dt)
+    walk.update(dt)
+    const leafCount = effects.open ? 13 : 8
+    if (leaves.length < leafCount && time - lastLeaf > .36) {
+      const leaf = addLeaf()
+      leaf.x = random(1370, 1530)
+      leaf.y = random(150, 310)
+      leaf.launch(-200, 35)
+      lastLeaf = time
+    }
     const night = ['dark', 'midnight'].includes(document.documentElement.dataset.phase)
-    cat.update(dt, pointer, leaves, night)
     for (let i = leaves.length - 1; i >= 0; i--) {
       const leaf = leaves[i]
       if (leaf.rest && leaf.rest <= time) {
-        if (leaves.length > 8) {
+        if (leaves.length > leafCount) {
           leaf.el.remove()
           leaves.splice(i, 1)
           continue
@@ -241,6 +272,8 @@ function play() {
       leaf.el.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%) rotate(${angle}deg) scale(${leaf.size})`
       leaf.el.style.opacity = leaf.rest ? Math.min(1, leaf.rest - time) : Math.max(0, Math.min(1, (leaf.y + 18) / 55))
     }
+    // Draw contact at this frame's leaf position before applying the bounce.
+    cat.update(dt, pointer, leaves, night)
     frame = requestAnimationFrame(animate)
   }
 
@@ -269,10 +302,15 @@ function play() {
 
 function start() {
   lightRoom(scene, room.querySelector('.lights'))
+  const effects = createAmbience(room, scene, reduced)
+  const walk = createWalk(room, scene, reduced)
+  effects.walk = walk.depart
+  setupControls(attic, effects)
   let stop
   function syncMotion() {
     if (stop) stop()
-    stop = reduced.matches ? null : play()
+    effects.refreshStill()
+    stop = reduced.matches ? null : play(effects, walk)
   }
   syncMotion()
   reduced.addEventListener('change', syncMotion)

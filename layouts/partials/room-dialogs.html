@@ -1,0 +1,56 @@
+<dialog class="room-panel" id="explorer" aria-labelledby="room-title">
+  <button class="shut" aria-label="关闭">×</button>
+  <h2 id="room-title">探索阁楼</h2>
+  <div class="room-actions">
+    <button data-action="lamp">关灯</button>
+    <button data-action="window">开窗</button>
+    <button data-action="coffee">碰一碰咖啡</button>
+    <button data-action="journal">翻开日记</button>
+    <button data-action="letter">拆开来信</button>
+    <button data-action="walk">寻找猫爪印</button>
+  </div>
+  <h3>窗外的天气</h3>
+  <div class="weather-options" role="group" aria-label="窗外的天气">
+    <button value="auto">自动</button>
+    <button value="sun">晴天</button>
+    <button value="wind">微风</button>
+    <button value="rain">雨天</button>
+    <button value="fog">雾天</button>
+    <button value="snow">雪天</button>
+  </div>
+</dialog>
+
+<dialog class="stationery" id="journal" aria-labelledby="journal-title">
+  <button class="shut" aria-label="合上日记">×</button>
+  <div class="binding">
+    <div class="cover">
+      <img src="/images/book.png" alt="">
+      <h2 id="journal-title">阁楼日记</h2>
+      <p>窗台上的橘猫 著</p>
+      <button id="bookmark" aria-pressed="false"><img src="/images/leaf.png" alt="">夹上枫叶</button>
+    </div>
+    <div class="pages" aria-live="polite">
+      {{ range $i, $entry := site.Data.journal }}
+        <article {{ if $i }}hidden{{ end }}>
+          <h3>{{ $entry.title }}</h3>
+          {{ range $entry.lines }}<p>{{ . }}</p>{{ end }}
+        </article>
+      {{ end }}
+    </div>
+  </div>
+  <div class="turn">
+    <button id="previous">← 上一页</button>
+    <span id="folio"></span>
+    <button id="next">下一页 →</button>
+  </div>
+</dialog>
+
+<dialog class="stationery" id="letter" aria-labelledby="letter-title">
+  <button class="shut" aria-label="收起信纸">×</button>
+  <img src="/images/acorn.png" alt="">
+  <h2 id="letter-title">给来阁楼的你</h2>
+  <p id="welcome"></p>
+  <p>靠窗的位置给你留着。杯子旁边那两片枫叶，是我从一整个秋天里挑出来的。</p>
+  <p>如果今天有些累，就陪我趴一会儿吧。等山那头的灯一盏盏亮起来，我们再出发。</p>
+  <p class="signed">窗台上的橘猫</p>
+</dialog>

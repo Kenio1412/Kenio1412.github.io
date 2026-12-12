@@ -3,14 +3,24 @@
     <div class="room">
       <img class="scene" src="/images/attic.webp" alt="秋日的阁楼，橘猫卧在窗台上，桌上亮着一盏灯" width="1983" height="793" fetchpriority="high">
       <div class="lights" aria-hidden="true"></div>
+      <canvas class="outside" width="830" height="600" aria-hidden="true"></canvas>
+      <canvas class="desk" width="470" height="320" aria-hidden="true"></canvas>
       <div class="leaves" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="lamplight" aria-hidden="true"></div>
+      <button class="object lamp" data-action="lamp" aria-label="台灯" aria-pressed="true" hidden></button>
+      <button class="object cup" data-action="coffee" aria-label="碰一碰咖啡杯" hidden></button>
+      <button class="object sash" data-action="window" aria-label="打开窗户" aria-pressed="false" hidden></button>
+      <button class="object notebook" data-action="journal" aria-label="翻开阁楼日记" hidden></button>
+      <button class="object tapestry" data-action="letter" aria-label="打开橡果挂毯上的信" hidden></button>
       <button class="cat" type="button" aria-label="摸摸窗台上的橘猫" hidden></button>
     </div>
     <div class="wide greeting">
       <h1>Kenio's<br>Room<span aria-hidden="true" class="spark"></span></h1>
       <p>你好，我是 Kenio。</p>
     </div>
+    <button id="explore" aria-haspopup="dialog" hidden><img src="/images/acorn.png" alt="">探索阁楼</button>
   </section>
+  {{ partial "room-dialogs.html" . }}
   <section class="wide recent">
     <div class="section-heading">
       <h2><img src="/images/book.png" alt="">最近文章</h2>
