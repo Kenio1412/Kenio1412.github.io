@@ -1,7 +1,11 @@
 {{ define "main" }}
   <section class="attic">
-    <img class="scene" src="/images/attic.webp" alt="秋日黄昏的阁楼，橘猫睡在窗台上，桌上亮着一盏灯" width="1983" height="793" fetchpriority="high">
-    <div class="leaves" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="room">
+      <img class="scene" src="/images/attic.webp" alt="秋日的阁楼，橘猫卧在窗台上，桌上亮着一盏灯" width="1983" height="793" fetchpriority="high">
+      <div class="lights" aria-hidden="true"></div>
+      <div class="leaves" aria-hidden="true"><i></i><i></i><i></i></div>
+      <button class="cat" type="button" aria-label="摸摸窗台上的橘猫" hidden></button>
+    </div>
     <div class="wide greeting">
       <h1>Kenio's<br>Room<span aria-hidden="true" class="spark"></span></h1>
       <p>你好，我是 Kenio。</p>

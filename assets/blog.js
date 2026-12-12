@@ -1,21 +1,3 @@
-const root = document.documentElement
-const themeButton = document.querySelector('#theme')
-
-function updateThemeLabel() {
-  const light = root.dataset.theme === 'light'
-  themeButton.setAttribute('aria-label', light ? '切换到深色模式' : '切换到浅色模式')
-}
-
-themeButton.hidden = false
-updateThemeLabel()
-themeButton.addEventListener('click', () => {
-  root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light'
-  updateThemeLabel()
-  try {
-    localStorage.setItem('kenio-theme', root.dataset.theme)
-  } catch {}
-})
-
 async function enableSearch(input) {
   const search = input.closest('search')
   const status = search.querySelector('[role=status]')

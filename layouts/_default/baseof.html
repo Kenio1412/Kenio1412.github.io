@@ -10,15 +10,16 @@
   <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="/index.xml">
   <link rel="preload" as="font" type="font/woff2" href="/fonts/jersey-10.woff2" crossorigin>
   {{ if .IsHome }}<link rel="preload" as="image" href="/images/attic.webp">{{ end }}
-  <script>
-    try {
-      if (localStorage.getItem('kenio-theme') === 'light') document.documentElement.dataset.theme = 'light'
-    } catch {}
-  </script>
+  {{ $theme := resources.Get "theme.js" | minify }}
+  <script>{{ $theme.Content | safeJS }}</script>
   {{ $style := resources.Get "style.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $style.RelPermalink }}">
   {{ $script := resources.Get "blog.js" | minify | fingerprint }}
   <script src="{{ $script.RelPermalink }}" defer></script>
+  {{ if .IsHome }}
+    {{ $room := resources.Get "room.js" | js.Build (dict "minify" true) | fingerprint }}
+    <script src="{{ $room.RelPermalink }}" defer></script>
+  {{ end }}
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
@@ -31,10 +32,20 @@
         <a href="/archive/" {{ if eq .Section "archive" }}aria-current="page"{{ end }}>归档</a>
         <a href="/about/" {{ if eq .Section "about" }}aria-current="page"{{ end }}>关于</a>
       </nav>
-      <button type="button" id="theme" aria-label="切换到浅色模式" hidden>
-        <span class="sun" aria-hidden="true"></span>
-        <span class="moon" aria-hidden="true"></span>
-      </button>
+      <div class="lighting">
+        <button type="button" id="theme" aria-label="阁楼光线" aria-expanded="false" aria-controls="lights" hidden>
+          <span class="sun" aria-hidden="true"></span>
+          <span class="moon" aria-hidden="true"></span>
+        </button>
+        <div id="lights" role="group" aria-label="选择阁楼光线" hidden>
+          <button type="button" value="auto">跟随时间</button>
+          <button type="button" value="dawn">晨曦</button>
+          <button type="button" value="light">白昼</button>
+          <button type="button" value="sunset">黄昏</button>
+          <button type="button" value="dark">夜晚</button>
+          <button type="button" value="midnight">深夜</button>
+        </div>
+      </div>
     </div>
   </header>
   <main id="main">{{ block "main" . }}{{ end }}</main>
