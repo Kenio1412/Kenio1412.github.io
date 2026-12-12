@@ -30,7 +30,7 @@
       <button id="bookmark" aria-pressed="false"><img src="/images/leaf.png" alt="">夹上枫叶</button>
     </div>
     <div class="pages" aria-live="polite">
-      {{ range $i, $entry := site.Data.journal }}
+      {{ range $i, $entry := os.ReadFile "data/journal.json" | transform.Unmarshal }}
         <article {{ if $i }}hidden{{ end }}>
           <h3>{{ $entry.title }}</h3>
           {{ range $entry.lines }}<p>{{ . }}</p>{{ end }}
