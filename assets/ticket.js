@@ -1,4 +1,5 @@
 import { engine, icon, rect, sky } from './pixels'
+import { drawChest, drawSouvenirs } from './souvenirs'
 
 export const prizes = ['午夜列车模型', '星光漂流瓶', '猫爪徽章', '雨夜音乐盒']
 const symbols = ['acorn', 'bottle', 'paw', 'box']
@@ -124,7 +125,7 @@ export function createAlbum(onChange) {
   const file = dialog.querySelector('#ticket-file')
   const box = document.querySelector('.keepsakes')
   const gifts = document.querySelector('#trinkets').getContext('2d')
-  icon(box.querySelector('canvas').getContext('2d'), 'chest', 0, 0, 3)
+  drawChest(box.querySelector('canvas').getContext('2d'))
   box.hidden = false
   function stored() {
     try { return decode(localStorage.getItem(saveKey) || '') } catch { return null }
@@ -143,20 +144,7 @@ export function createAlbum(onChange) {
     } catch {}
   }
   function decorate() {
-    gifts.clearRect(0, 0, 1983, 793)
-    if (state.prizes & 1) {
-      gifts.save()
-      gifts.scale(2, 2)
-      engine(gifts, 378, 157, 0)
-      gifts.restore()
-    }
-    if (state.prizes & 2) {
-      icon(gifts, 'bottle', 1071, 605, 5)
-      icon(gifts, 'star', 995, 557, 1)
-      icon(gifts, 'star', 1021, 560, 1)
-    }
-    if (state.prizes & 4) icon(gifts, 'paw', 1494, 589, 4)
-    if (state.prizes & 8) icon(gifts, 'box', 799, 448, 5)
+    drawSouvenirs(gifts, state.prizes)
     dialog.querySelector('#melody').hidden = !(state.prizes & 8)
     document.querySelector('.room').classList.toggle('railway', Boolean(state.prizes & 1))
   }

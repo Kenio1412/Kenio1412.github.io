@@ -6,14 +6,14 @@
   image-rendering: pixelated;
 }
 .keepsakes {
-  left: 61%; top: 66%; width: 5.8%; height: 10.3%;
+  /* 140 × 100 at (1197, 531) in the painting, centered over the red book. */
+  left: 60.36%; top: 66.96%; width: 7.06%; height: 12.61%;
   cursor: pointer;
 }
-.keepsakes canvas { width: 100%; height: 100%; }
+.keepsakes canvas { display: block; width: 100%; height: 100%; }
 .keepsakes:hover, .keepsakes:focus-visible { filter: drop-shadow(0 0 5px #ffc259); }
 #trinkets, #departure { inset: 0; width: 100%; height: 100%; pointer-events: none; }
 #departure { z-index: 3; }
-#trinkets { z-index: 1; }
 .attic.dreaming .greeting, .attic.dreaming #explore { visibility: hidden; }
 .attic.dreaming { pointer-events: none; }
 .dreaming #departure { animation: approach 1.3s 2.7s ease-in both; transform-origin: 83% 66%; }

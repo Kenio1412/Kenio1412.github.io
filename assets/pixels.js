@@ -18,7 +18,6 @@ const tiles = {
   rabbit: [' #w  #w',' #wp #wp',' #wp #wp',' #wwwww#','#wwwwwww#','#w#www#w#','#wwwpwww#',' #wwwww#'],
   owl: ['#       #','#ttooot t#','#ottttto#','#wwtttww#','w#wwtww#w',' wwoyoow','  twwwt','   ttt'],
   fox: ['#       #','#o     o#','#pooooop#','#oororoo#',' o#ooo#o',' wwo#oww','  wwwww','   ###'],
-  chest: ['  ###########',' #yyyyyyyyyyy#','#yotttttttttoy#','#yotttttttttoy#','###############','#t#tttyyyttt#t#','#o#rrry#yrrr#o#','#o#rrryyyrrr#o#','#y#ttttttttt#y#',' #############'],
   box: ['  y       y',' yyyyyyyyyyy',' #rrryyyrrr#',' #tyyy#yyyt#',' #rrryyyrrr#',' #ttyyyyttt#','  #########']
 }
 
@@ -35,10 +34,10 @@ export function icon(ctx, name, x, y, scale = 1) {
   })
 }
 
-export function engine(ctx, x, y, t, passengers = []) {
+export function engine(ctx, x, y, t, passengers = [], steam = true) {
   ctx.save()
   ctx.translate(Math.round(x), Math.round(y))
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; steam && i < 5; i++) {
     const age = (t * 1.35 + i / 5) % 1
     ctx.globalAlpha = (1 - age) * .78
     rect(ctx, 39 - age * 36, -37 - age * 19, 5 + 8 * age, 5 + 6 * age, '#ffdab6')
