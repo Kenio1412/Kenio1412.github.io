@@ -111,6 +111,7 @@ export function createWalk(room, scene, reduced) {
   }
   return {
     depart,
+    goHome,
     get away() { return away },
     get found() { return returnAt > 0 },
     update(dt) {

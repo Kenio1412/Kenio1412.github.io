@@ -183,4 +183,5 @@ export function setupControls(attic, effects) {
       dream.sync()
     }
   }
+  return () => deskView(false)
 }

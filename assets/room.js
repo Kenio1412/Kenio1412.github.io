@@ -4,6 +4,7 @@ import { createAmbience } from './ambience'
 import { setupControls } from './room-controls'
 import { createWalk } from './pawprints'
 import { animateValley } from './valley'
+import { setupOpening } from './opening'
 
 const attic = document.querySelector('.attic')
 const room = attic.querySelector('.room')
@@ -14,10 +15,14 @@ const width = 1983
 const height = 793
 const random = (min, max) => min + Math.random() * (max - min)
 
-function play(effects, walk) {
+function play(effects, walk, resetView) {
   const cat = createCat(room, scene, effects, walk)
   const events = new AbortController()
   const options = { passive: true, signal: events.signal }
+  const opening = setupOpening(attic, walk, () => {
+    resetView()
+    resize()
+  }, events.signal)
   const leaves = []
   let scale, left, right
   let pointer, tap, held, vortex
@@ -28,11 +33,13 @@ function play(effects, walk) {
   let lastLeaf = 0
 
   function resize() {
-    const bounds = room.getBoundingClientRect()
     const viewport = attic.getBoundingClientRect()
-    scale = bounds.height / height
-    left = (viewport.left - bounds.left) / scale
-    right = (viewport.right - bounds.left) / scale
+    scale = viewport.height / height
+    // Measure the resting viewport, independent of the opening camera.
+    left = opening.active ? (2.5 * height - viewport.width / scale) * .88
+      : (viewport.left - room.getBoundingClientRect().left) / scale
+    right = left + viewport.width / scale
+    opening.measure()
     cat.kitten.center = (cat.kitten.offsetLeft + cat.kitten.offsetWidth / 2) / scale
     release()
     pointer = null
@@ -254,7 +261,8 @@ function play(effects, walk) {
     }
     time += dt
     effects.update(dt)
-    walk.update(dt)
+    const shot = opening.tick(now)
+    if (!shot) walk.update(dt)
     const leafCount = effects.open ? 13 : 8
     if (leaves.length < leafCount && time - lastLeaf > .36) {
       const leaf = addLeaf()
@@ -281,7 +289,8 @@ function play(effects, walk) {
       leaf.el.style.opacity = leaf.rest ? Math.min(1, leaf.rest - time) : Math.max(0, Math.min(1, (leaf.y + 18) / 55))
     }
     // Draw contact at this frame's leaf position before applying the bounce.
-    cat.update(dt, pointer || tap, leaves, night)
+    if (shot) cat.opening(dt, shot.t, shot.caught)
+    else cat.update(dt, pointer || tap, leaves, night)
     tap = null
     frame = requestAnimationFrame(animate)
   }
@@ -314,15 +323,17 @@ function start() {
   const effects = createAmbience(room, scene, reduced)
   const walk = createWalk(room, scene, reduced)
   effects.walk = walk.depart
-  setupControls(attic, effects)
+  const resetView = setupControls(attic, effects)
   let stop
   function syncMotion() {
     if (stop) stop()
     effects.refreshStill()
-    stop = reduced.matches ? null : play(effects, walk)
+    stop = reduced.matches ? null : play(effects, walk, resetView)
   }
   syncMotion()
-  reduced.addEventListener('change', syncMotion)
+  // Keep subscription separate from the query read on every frame. In
+  // Chromium a synchronous .matches read can consume a pending change.
+  matchMedia(reduced.media).addEventListener('change', syncMotion)
 }
 
 if (scene.complete && scene.naturalWidth) start()

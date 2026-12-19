@@ -12,10 +12,14 @@
   {{ if .IsHome }}<link rel="preload" as="image" href="/images/attic.webp">{{ end }}
   {{ $theme := resources.Get "theme.js" | minify }}
   <script>{{ $theme.Content | safeJS }}</script>
+  {{ if .IsHome }}
+    {{ $opening := resources.Get "opening-start.js" | minify }}
+    <script>{{ $opening.Content | safeJS }}</script>
+  {{ end }}
   {{ $style := resources.Get "style.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $style.RelPermalink }}">
   {{ if .IsHome }}
-    {{ $roomStyle := slice (resources.Get "room.css") (resources.Get "dream.css") (resources.Get "featured.css") | resources.Concat "attic.css" | minify | fingerprint }}
+    {{ $roomStyle := slice (resources.Get "room.css") (resources.Get "dream.css") (resources.Get "featured.css") (resources.Get "opening.css") | resources.Concat "attic.css" | minify | fingerprint }}
     <link rel="stylesheet" href="{{ $roomStyle.RelPermalink }}">
     {{ $room := resources.Get "room.js" | js.Build (dict "minify" true) | fingerprint }}
     <script src="{{ $room.RelPermalink }}" defer></script>
@@ -30,7 +34,14 @@
   <a class="skip" href="#main">跳到正文</a>
   <header class="topbar">
     <div class="wide bar">
-      <a class="brand" href="/"><img src="/images/acorn.png" alt="">Kenio</a>
+      {{ if .IsHome }}
+        <div class="brand">
+          <button type="button" id="replay" aria-label="重播开场动画《一叶到站》" title="重播《一叶到站》" disabled><img src="/images/acorn.png" alt=""></button>
+          <a href="/">Kenio</a>
+        </div>
+      {{ else }}
+        <a class="brand" href="/"><img src="/images/acorn.png" alt="">Kenio</a>
+      {{ end }}
       <nav aria-label="主导航">
         <a href="/" {{ if .IsHome }}aria-current="page"{{ end }}>首页</a>
         <a href="/posts/" {{ if or (eq .Section "posts") (in (slice "term" "taxonomy") .Kind) }}aria-current="page"{{ end }}>文章</a>

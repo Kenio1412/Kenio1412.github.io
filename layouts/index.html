@@ -22,6 +22,26 @@
       <p>你好，我是 Kenio。</p>
       <button type="button" id="explore" aria-haspopup="dialog" hidden><img src="/images/acorn.png" alt=""><span>探索阁楼</span></button>
     </div>
+    <div id="opening" role="group" aria-label="开场动画《一叶到站》" hidden>
+      <canvas aria-hidden="true"></canvas>
+      <button type="button" class="catch" aria-label="抢先接住枫叶">
+        <img src="/images/leaf.png" alt="">
+        <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M16 0v32M11 4l5 5 5-5M11 28l5-5 5 5" id="crystal"/>
+          <use href="#crystal" transform="rotate(60 16 16)"/><use href="#crystal" transform="rotate(120 16 16)"/>
+        </svg>
+      </button>
+      <div class="opening-actions">
+        <button type="button" class="sound" aria-label="开场音效" aria-pressed="false" title="开场音效">
+          <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor">
+            <path d="M1 7h4l5-4v14l-5-4H1z"/>
+            <path class="muted" d="m13 7 2.5 2.5L18 7l1 1-2.5 2.5L19 13l-1 1-2.5-2.5L13 14l-1-1 2.5-2.5L12 8z"/>
+            <path class="audible" fill="none" stroke="currentColor" stroke-width="1.6" d="M12 6q4 4 0 8M15 3q7 7 0 14"/>
+          </svg>
+        </button>
+        <button type="button" class="skip-film">跳过 <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M2 2v12l9-6zM12 2h2v12h-2z"/></svg></button>
+      </div>
+    </div>
   </section>
   {{ partial "room-dialogs.html" . }}
   {{ partial "dream.html" . }}

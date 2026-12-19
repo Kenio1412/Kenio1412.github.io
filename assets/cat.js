@@ -84,7 +84,7 @@ export function createCat(room, scene, effects, walk) {
     ctx.restore()
   }
 
-  function draw(nuzzle, paw, shakeAngle, yawn) {
+  function draw(nuzzle, paw, shakeAngle, yawn, blinkTime = time) {
     ctx.clearRect(1440, 430, 350, 193)
     const lift = Math.round(7 * alert + 4 * nuzzle + 8 * paw.lift)
     const lean = Math.round(-3 * nuzzle + paw.lean)
@@ -109,7 +109,7 @@ export function createCat(room, scene, effects, walk) {
       fill('M1588 595L1589 589L1590 595 M1595 594L1596 589L1597 594', '#b85a2c')
       paintPart(head, lean, -lift, tilt, 1590, 567)
     }
-    if (alert > .45 && !shakeAngle && !nuzzle && !yawn && time % 3.8 > .15) {
+    if (alert > .45 && !shakeAngle && !nuzzle && !yawn && blinkTime % 3.8 > .15) {
       for (const offset of [-31, 1]) {
         const x = 1590 + lean + offset
         const y = 567 - lift + Math.round(offset * Math.sin(tilt))
@@ -150,8 +150,8 @@ export function createCat(room, scene, effects, walk) {
   button.addEventListener('click', petCat)
 
   const rest = { x: 1571, y: 584, curl: 0, lift: 0, lean: 0, tilt: 0 }
-  function pawPose(age) {
-    if (age >= .86) return rest
+  function pawPose(age, x = aimX, y = aimY) {
+    if (age < 0 || age >= .86) return rest
     function ease(start, end) {
       const t = Math.max(0, Math.min(1, (age - start) / (end - start)))
       return t * t * (3 - 2 * t)
@@ -165,8 +165,8 @@ export function createCat(room, scene, effects, walk) {
     const fold = ease(.32, .49) - ease(.49, .74)
     const lean = ease(.12, .36) - ease(.42, .80)
     return {
-      x: rest.x + 3 * tuck + (aimX - rest.x) * reach,
-      y: rest.y + (aimY - rest.y) * lift - 7 * arc - 9 * fold,
+      x: rest.x + 3 * tuck + (x - rest.x) * reach,
+      y: rest.y + (y - rest.y) * lift - 7 * arc - 9 * fold,
       curl: -.52 * arc + .12 * lift - .48 * fold,
       lift: ease(0, .18) - .32 * lean - ease(.4, .86),
       lean: 2 * tuck - 5 * lean,
@@ -238,7 +238,26 @@ export function createCat(room, scene, effects, walk) {
     draw(pulse(pet, 1.4), paw, angle, yawn)
   }
 
-  return { update, kitten, destroy() {
+  // The same paw reaches the opening leaf at 2.82 s. A visitor who caught
+  // it first gets a double take instead, with the gaze turning towards them.
+  function opening(dt, t, caught) {
+    time += dt
+    chasing = null
+    bat = shake = pet = -5
+    awakeUntil = 0
+    alert = Math.min(1, Math.max(0, (t - 2.05) * 3.4), Math.max(0, (4.3 - t) * 2.1))
+    const reaction = caught ? Math.max(2.63, caught.t) : 0
+    const surprise = caught ? Math.max(0, Math.min(1, (t - reaction) / .28, (3.7 - t) / .39)) : 0
+    gazeX = -2 + Math.round(2 * surprise)
+    gazeY = t < 2.58 || t > 2.9 ? -2 : 0
+    // A last-instant catch can occur mid-swipe. Finish that motion instead
+    // of snapping an already extended paw straight back onto the blanket.
+    const paw = caught && caught.t < 2.65 ? rest : pawPose(t - 2.59, 1509, 549)
+    const pose = caught ? { ...paw, lift: Math.max(paw.lift, surprise), tilt: paw.tilt + .15 * surprise } : paw
+    draw(0, pose, 0, 0, t)
+  }
+
+  return { update, opening, kitten, destroy() {
     button.hidden = true
     button.removeEventListener('click', petCat)
     canvas.remove()

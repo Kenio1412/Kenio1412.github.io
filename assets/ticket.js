@@ -147,6 +147,7 @@ export function createAlbum(onChange) {
     drawSouvenirs(gifts, state.prizes)
     dialog.querySelector('#melody').hidden = !(state.prizes & 8)
     document.querySelector('.room').classList.toggle('railway', Boolean(state.prizes & 1))
+    document.querySelector('.room').classList.toggle('reunited', state.prizes === 15)
   }
   function save() {
     const newest = stored()
