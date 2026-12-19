@@ -6,11 +6,7 @@
       {{ if .Params.spoiler }}<strong>含剧透</strong>{{ end }}
     </div>
     <h3{{ if hasPrefix .LinkTitle "《" }} class="book-title"{{ end }}>{{ .LinkTitle }}</h3>
-    {{ with .Summary }}
-      {{ $summary := . | plainify | replaceRE "\\s+" " " | strings.TrimSpace | truncate 66 }}
-      {{ $lead := replaceRE "([。！？]).*$" "$1" $summary }}
-      <p>{{ $lead }}{{ with strings.TrimPrefix $lead $summary }}<span>{{ . }}</span>{{ end }}</p>
-    {{ end }}
+    {{ partial "summary.html" . }}
     <span class="read">阅读手记</span>
   </div>
   <div class="valley" aria-hidden="true">

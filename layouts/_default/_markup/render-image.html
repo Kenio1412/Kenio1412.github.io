@@ -1,0 +1,5 @@
+{{- /* Reserve the image's space so links to later chapters stay in place. */ -}}
+{{- $image := .Page.Resources.Get .Destination -}}
+<img src="{{ with $image }}{{ .RelPermalink }}{{ else }}{{ .Destination }}{{ end }}"
+     alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }}
+     {{- with $image }}{{ if in (slice "png" "jpeg" "gif" "webp") .MediaType.SubType }} width="{{ .Width }}" height="{{ .Height }}"{{ end }}{{ end }}>

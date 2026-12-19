@@ -1,0 +1,165 @@
+#guide { background: linear-gradient(#24101c, #1b101a 850px); }
+.book-banner {
+  position: relative;
+  isolation: isolate;
+  min-height: 26.6vw;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-bottom: 1px solid #673440;
+  background: linear-gradient(90deg, #1c0f1e, #21152d);
+}
+.book-banner .illustration {
+  left: 36%;
+  z-index: -1;
+  mask-image: linear-gradient(90deg, transparent, #000 30%);
+  width: 64%;
+}
+.intro { padding: 40px var(--gutter); max-width: 52%; overflow-wrap: anywhere; }
+.return {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(14px, 1.13vw, 20px);
+  color: #ffca8b;
+}
+.return [data-icon] { transform: rotate(180deg); }
+.intro h1 {
+  font-size: clamp(27px, 2.68vw, 52px);
+  letter-spacing: .05em;
+  margin: .85em 0 .55em;
+  text-shadow: 0 1px 5px #230f21;
+}
+.reader {
+  display: grid;
+  grid-template-columns: clamp(228px, 20vw, 310px) minmax(0, 800px);
+  gap: clamp(32px, 6.8vw, 140px);
+  padding-block: clamp(34px, 4vw, 80px);
+  justify-content: center;
+}
+.reader aside details {
+  position: sticky;
+  top: 22px;
+  padding-bottom: 16px;
+  max-height: calc(100svh - 44px);
+  overflow-y: auto;
+}
+.reader aside summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  color: #ffdcaa;
+  font-size: 19px;
+  font-weight: 600;
+  padding: 2px 0 15px;
+}
+.reader aside summary::-webkit-details-marker, .month summary::-webkit-details-marker { display: none; }
+.reader aside summary [data-icon], .reader aside details a span { color: #ffa957; }
+.reader aside summary [data-icon]:last-child { margin-left: auto; }
+.reader aside details[open] summary [data-icon]:last-child { transform: rotate(180deg); }
+.reader aside details a {
+  display: flex;
+  gap: 14px;
+  padding: 9px 0;
+  font-size: 15px;
+  color: #e5bfa6;
+  align-items: center;
+  line-height: 1.58;
+}
+.reader aside details a span { font: 22px/1 Jersey; opacity: .8; }
+.reader aside details a:hover, .reader aside details a[aria-current] { color: #ffc073; }
+.prose {
+  overflow-wrap: anywhere;
+  color: #f6daba;
+  line-height: 2.02;
+  font-size: clamp(16px, 1.26vw, 19px);
+  min-width: 0;
+}
+.prose p, .prose ol, .prose ul, .prose table, .prose li { margin: 0 0 1.32em; }
+.prose blockquote {
+  background: #3b1b20;
+  padding: 1em 1.3em;
+  margin: 0 0 1.6em;
+  color: #ffdeac;
+  border-left: 3px solid #fb994c;
+}
+.prose blockquote p { margin: 0; }
+.prose a { color: #ffc06a; text-decoration: underline; text-underline-offset: 5px; }
+.prose a:hover { color: #ffdeb4; }
+.prose h2 {
+  margin: 1.85em 0 .88em;
+  font-size: 1.44em;
+  letter-spacing: .04em;
+  color: var(--pale);
+  scroll-margin-top: 1.2em;
+}
+.prose img, .prose video { max-width: 100%; height: auto; display: block; clip-path: var(--corner); }
+.prose table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+.prose th, .prose td { border: 1px solid #653637; padding: .55em; }
+.prose li::marker { color: #fdb05d; }
+.prose ol, .prose ul { padding-left: 1.42em; }
+.topics { display: flex; gap: 20px; padding-top: 22px; border-top: 1px solid var(--rule); flex-wrap: wrap; }
+#up {
+  position: sticky;
+  align-self: flex-end;
+  height: 46px;
+  margin: -46px 22px 0 0;
+  bottom: 22px;
+  color: var(--honey);
+  padding: 12px;
+  display: flex;
+  background: #3b1920;
+  border: 1px solid var(--rule);
+  font-size: 20px;
+  transform: rotate(-90deg);
+}
+.intro .book-title { margin-left: -.46em; }
+.reader:not(:has(aside)) { grid-template-columns: minmax(0, 800px); }
+.prose pre { overflow-x: auto; padding: 1em; }
+.prose > :where(figure, div.highlight) { margin: 0 0 1.3em; }
+.book-banner:not(:has(img)) .intro { max-width: none; }
+
+/* Keep the storybook cover at night. The reading paper follows the attic light. */
+[data-theme=light] #guide { background: var(--paper); }
+[data-theme=light] .reader { --pale: #49251b; --rule: #bf8664; --accent: #a8390e; }
+[data-theme=light] .reader aside summary,
+[data-theme=light] .prose { color: var(--ink); }
+[data-theme=light] .reader aside details a { color: #74402a; }
+[data-theme=light] .reader aside summary [data-icon],
+[data-theme=light] .reader aside details a span,
+[data-theme=light] .reader aside details a:is(:hover, [aria-current]),
+[data-theme=light] .prose a,
+[data-theme=light] .prose li::marker { color: var(--accent); }
+[data-theme=light] .prose a:hover { color: var(--ink); }
+[data-theme=light] .prose blockquote { color: var(--ink); background: #e8af6045; border-color: #bf5621; }
+[data-theme=light] .prose :is(th, td) { border-color: var(--rule); }
+
+@media (max-width: 930px) {
+  .book-banner .illustration { left: 34%; width: 66%; mask-image: linear-gradient(90deg, transparent, #0004 20%, #000 66%); }
+  .reader { grid-template-columns: 1fr; max-width: 740px; gap: 0; }
+  .reader aside summary { font-size: 16px; }
+  .reader aside details { position: static; max-height: none; }
+  .reader aside details a { min-height: 44px; }
+  #up { margin-right: 8px; bottom: max(12px, env(safe-area-inset-bottom)); }
+}
+
+@media (max-width: 760px) {
+  .book-banner { flex-direction: column; align-items: stretch; padding-top: 40vw; }
+  .book-banner .illustration {
+    inset: 0 0 auto;
+    aspect-ratio: 2.35;
+    mask-image: linear-gradient(#000 72%, transparent);
+    width: 100%;
+    height: auto;
+  }
+  .intro { position: relative; padding: 3.5vw var(--gutter) 6vw; max-width: none; }
+  .intro h1 { font-size: clamp(21px, 5.64vw, 35px); margin-block: .58em; }
+  .reader { padding: 24px 0 40px; }
+  .prose blockquote { padding: .8em 1em; }
+  .prose h2 { font-size: 1.3em; }
+  .prose table { font-size: 14px; }
+  .prose th, .prose td { padding: .4em; }
+  .book-banner:not(:has(img)) { padding-top: 18px; }
+}

@@ -14,16 +14,19 @@
   <script>{{ $theme.Content | safeJS }}</script>
   {{ $style := resources.Get "style.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $style.RelPermalink }}">
-  {{ $script := resources.Get "blog.js" | minify | fingerprint }}
-  <script src="{{ $script.RelPermalink }}" defer></script>
   {{ if .IsHome }}
     {{ $roomStyle := slice (resources.Get "room.css") (resources.Get "dream.css") (resources.Get "featured.css") | resources.Concat "attic.css" | minify | fingerprint }}
     <link rel="stylesheet" href="{{ $roomStyle.RelPermalink }}">
     {{ $room := resources.Get "room.js" | js.Build (dict "minify" true) | fingerprint }}
     <script src="{{ $room.RelPermalink }}" defer></script>
+  {{ else if ne .Kind "404" }}
+    {{ $inner := slice (resources.Get "journal.css") (resources.Get "archive.css") (resources.Get "about.css") (resources.Get "reader.css") | resources.Concat "inner.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ $inner.RelPermalink }}">
+    {{ $script := resources.Get "blog.js" | js.Build (dict "minify" true) | fingerprint }}
+    <script src="{{ $script.RelPermalink }}" defer></script>
   {{ end }}
 </head>
-<body>
+<body id="top">
   <a class="skip" href="#main">跳到正文</a>
   <header class="topbar">
     <div class="wide bar">

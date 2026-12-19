@@ -1,12 +1,58 @@
 {{ define "main" }}
-  <section class="page">
-    <h1>{{ .Title }}</h1>
-    {{ $posts := where site.RegularPages "Section" "posts" }}
-    {{ range $posts.GroupByDate "2006 年 1 月" }}
-      <h2>{{ .Key }}</h2>
-      {{ partial "entries.html" .Pages }}
-    {{ else }}
-      {{ partial "empty.html" "还没有文章" }}
-    {{ end }}
+  <section id="archive" class="sheet">
+    <div class="scene station">
+      <div class="painting">
+        <div class="landscape">
+          <i class="shine"></i>
+          <i class="shine"></i>
+          <button type="button" class="secret train" aria-label="拉响列车汽笛" hidden></button>
+        </div>
+      </div>
+      <div class="heading">
+        <h1 aria-label="{{ .Title }}">Archive<i class="spark"></i></h1>
+        <p>每一站，都是写下故事的日子。</p>
+      </div>
+    </div>
+    <div class="platform">
+      <div class="wide">
+        {{ $posts := where site.RegularPages "Section" "posts" }}
+        {{ $week := slice "日" "一" "二" "三" "四" "五" "六" }}
+        {{ range $posts.GroupByDate "2006" }}
+          <section class="archive-map">
+            <div class="year">
+              <h2>{{ partial "icon.html" "calendar" }}<span>{{ .Key }}</span>年</h2>
+              <p>共 {{ len .Pages }} 篇手记</p>
+            </div>
+            <div class="months">
+              {{ range .Pages.GroupByDate "1" }}
+                <details class="month" open>
+                  <summary><span class="beacon"></span>{{ .Key }} 月<span class="rule"></span>{{ partial "icon.html" "angle" }}</summary>
+                  {{ range .Pages }}
+                    <a class="ticket" href="{{ .RelPermalink }}">
+                      <div class="ride">
+                        <time class="date" datetime="{{ .Date.Format "2006-01-02" }}">
+                          <b>{{ .Date.Format "02" }}</b><span>星期{{ index $week (int .Date.Weekday) }}</span>
+                        </time>
+                        <div class="name">
+                          {{ partial "post-meta.html" (dict "post" . "view" "ticket") }}
+                          <h3{{ if hasPrefix .LinkTitle "《" }} class="book-title"{{ end }}>{{ .LinkTitle }}</h3>
+                        </div>
+                        <div class="steamprint" aria-hidden="true"><img src="/images/express.png" alt=""><i></i></div>
+                      </div>
+                      <div class="stub" aria-hidden="true">
+                        <div class="seal"><img src="/images/acorn.png" alt=""><span>KENIO</span></div>
+                        {{ partial "icon.html" "arrow" }}
+                      </div>
+                    </a>
+                  {{ end }}
+                </details>
+              {{ end }}
+            </div>
+          </section>
+        {{ else }}
+          {{ partial "empty.html" "还没有文章" }}
+        {{ end }}
+      </div>
+    </div>
   </section>
 {{ end }}

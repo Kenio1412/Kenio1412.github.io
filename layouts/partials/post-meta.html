@@ -1,0 +1,17 @@
+{{ $post := .post }}
+<div class="details">
+  {{ if ne .view "ticket" }}
+    <time datetime="{{ $post.Date.Format "2006-01-02" }}">{{ $post.Date.Format "2006.01.02" }}</time>
+  {{ end }}
+  {{ if eq .view "reader" }}
+    {{ range $post.GetTerms "categories" }}
+      <b aria-hidden="true"></b><a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    {{ end }}
+  {{ else }}
+    {{ with $post.GetTerms "categories" }}
+      {{ if ne $.view "ticket" }}<b aria-hidden="true"></b>{{ end }}
+      <span>{{ (index . 0).Title }}</span>
+    {{ end }}
+  {{ end }}
+  {{ if $post.Params.spoiler }}<em>含剧透</em>{{ end }}
+</div>

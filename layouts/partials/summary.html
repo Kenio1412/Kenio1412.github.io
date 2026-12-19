@@ -1,0 +1,5 @@
+{{ with .Summary }}
+  {{ $summary := . | plainify | replaceRE "\\s+" " " | strings.TrimSpace | truncate 66 }}
+  {{ $lead := replaceRE "([。！？]).*$" "$1" $summary }}
+  <p>{{ $lead }}{{ with strings.TrimPrefix $lead $summary }}<span>{{ . }}</span>{{ end }}</p>
+{{ end }}

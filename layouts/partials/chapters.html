@@ -1,0 +1,11 @@
+{{/* Hugo inserts empty parents for skipped heading levels. Collect the first
+     real heading level beneath the article title for a compact directory. */}}
+{{ $chapters := slice }}
+{{ range . }}
+  {{ if and .ID (ge .Level 2) }}
+    {{ $chapters = $chapters | append . }}
+  {{ else if .Headings }}
+    {{ $chapters = $chapters | append (partial "chapters.html" .Headings) }}
+  {{ end }}
+{{ end }}
+{{ return $chapters }}

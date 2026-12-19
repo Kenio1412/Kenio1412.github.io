@@ -1,9 +1,38 @@
 {{ define "main" }}
-  <article class="page">
-    <h1>{{ .Title }}</h1>
-    <div class="prose">
-      {{ if .Content }}{{ .Content }}{{ else }}<p>{{ site.Params.description }}</p>{{ end }}
-      <a href="{{ site.Params.github }}">GitHub ↗</a>
+  <article id="about" class="sheet">
+    <div class="scene balcony">
+      <div class="painting">
+        <div class="landscape">
+          <i class="shine"></i>
+          <i class="blink"></i>
+          {{ if .Params.letter }}
+            <button type="button" class="secret envelope" aria-label="拆开桌上的信" aria-haspopup="dialog" data-letter hidden></button>
+          {{ end }}
+          <button type="button" class="secret tabby" aria-label="和橘猫一起许愿" hidden></button>
+        </div>
+      </div>
+      <div class="heading">
+        <h1>Hello,<br>I'm {{ site.Params.author }}<i class="spark"></i></h1>
+        {{ if .Content }}{{ .Content }}{{ else }}<p>{{ site.Params.description }}</p>{{ end }}
+        <div class="actions">
+          {{ if .Params.letter }}
+            <button type="button" class="cta" aria-haspopup="dialog" data-letter hidden>{{ partial "icon.html" "mail" }}拆开来信{{ partial "icon.html" "chevron" }}</button>
+          {{ end }}
+          <a href="{{ site.Params.github }}" target="_blank" rel="noopener">GitHub{{ partial "icon.html" "external" }}</a>
+        </div>
+      </div>
     </div>
+    {{ with .Params.letter }}
+      <dialog id="letter" aria-labelledby="letter-title">
+        <form method="dialog" class="note">
+          <button class="close" aria-label="收起信纸">×</button>
+          <img class="leaf" src="/images/leaf.png" alt="">
+          <h2 id="letter-title">{{ $.Params.letterTitle }}</h2>
+          {{ range . }}<p>{{ . }}</p>{{ end }}
+          <div class="signature">{{ site.Params.author }}{{ partial "icon.html" "paw" }}</div>
+          <button class="fold">收好这封信</button>
+        </form>
+      </dialog>
+    {{ end }}
   </article>
 {{ end }}

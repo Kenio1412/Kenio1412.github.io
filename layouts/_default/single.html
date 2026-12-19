@@ -1,12 +1,37 @@
 {{ define "main" }}
-  <article class="page">
-    <h1>{{ .Title }}</h1>
-    <div class="meta">
-      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006 年 1 月 2 日" }}</time>
-      {{ range .GetTerms "categories" }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
-      {{ range .GetTerms "tags" }}<a href="{{ .RelPermalink }}">#{{ .Title }}</a>{{ end }}
+  {{ $chapters := partial "chapters.html" .Fragments.Headings }}
+  <article id="guide" class="sheet">
+    <header class="book-banner">
+      {{ with .Params.cover }}<img class="illustration" src="{{ . | relURL }}" alt="" fetchpriority="high">{{ end }}
+      <div class="intro">
+        <a class="return" href="/posts/">{{ partial "icon.html" "arrow" }}<span>全部文章</span></a>
+        <h1{{ if hasPrefix .LinkTitle "《" }} class="book-title"{{ end }}>{{ .LinkTitle }}</h1>
+        {{ partial "post-meta.html" (dict "post" . "view" "reader") }}
+      </div>
+    </header>
+    <div class="reader wide">
+      {{ with $chapters }}
+        <aside>
+          <details open>
+            <summary>{{ partial "icon.html" "list" }}手记目录{{ partial "icon.html" "angle" }}</summary>
+            <div>
+              {{ range $i, $heading := . }}
+                <a href="#{{ .ID }}"><span>{{ printf "%02d" (add $i 1) }}</span>{{ .Title | plainify | replaceRE "^[一二三四五六七八九十]+、" "" }}</a>
+              {{ end }}
+            </div>
+          </details>
+        </aside>
+      {{ end }}
+      <div class="prose">
+        {{ .Content }}
+        {{ with .GetTerms "tags" }}
+          <div class="topics">
+            {{ range . }}<a href="{{ .RelPermalink }}"># {{ .Title }}</a>{{ end }}
+          </div>
+        {{ end }}
+        <a class="read" href="/posts/">返回全部文章{{ partial "icon.html" "arrow" }}</a>
+      </div>
     </div>
-    <div class="prose">{{ .Content }}</div>
-    <a class="back" href="/posts/">← 全部文章</a>
+    <a id="up" href="#top" aria-label="返回文章开头" hidden>{{ partial "icon.html" "arrow" }}</a>
   </article>
 {{ end }}

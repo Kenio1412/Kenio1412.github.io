@@ -1,0 +1,266 @@
+#archive { background: linear-gradient(#281523, #27142a 55%, #1c1122 91%, #160e19); }
+.platform { flex: 1; display: flex; position: relative; isolation: isolate; align-items: flex-start; }
+.platform::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: clamp(164px, 19vw, 425px);
+  background: url(/images/pines.png) center bottom/100% auto no-repeat;
+  z-index: -1;
+  opacity: .61;
+  mask-image: linear-gradient(transparent 2%, #000 65%);
+  background-size: 100% 100%;
+  image-rendering: pixelated;
+}
+.archive-map {
+  display: grid;
+  grid-template-columns: 20.5% 1fr;
+  padding: clamp(40px, 3.35vw, 75px) 0 clamp(62px, 5.3vw, 125px);
+}
+.year h2 {
+  display: flex;
+  align-items: baseline;
+  gap: .26em;
+  font-size: clamp(18px, 1.53vw, 28px);
+  line-height: 1.04;
+  font-weight: 500;
+}
+.year h2 span { font: clamp(52px, 4.4vw, 92px)/.9 Jersey, monospace; }
+.year h2 [data-icon] { font-size: 1.57em; align-self: center; margin-right: .35em; color: #ffb75a; }
+.year p {
+  color: #e6b592;
+  font-size: clamp(14px, 1.08vw, 20px);
+  letter-spacing: .055em;
+  margin-top: 12px;
+  padding-left: 3.25em;
+}
+.month { position: relative; padding-left: clamp(32px, 3.15vw, 68px); }
+.month::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.4em;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(#faa654aa 0, #f99e58bb 65%, transparent);
+}
+.month summary {
+  display: flex;
+  align-items: center;
+  height: clamp(47px, 4vw, 84px);
+  font-size: clamp(20px, 1.66vw, 32px);
+  font-weight: 600;
+  width: 100%;
+  gap: 1em;
+  letter-spacing: .05em;
+  list-style: none;
+  cursor: pointer;
+}
+.rule { flex: 1; height: 1px; background: linear-gradient(to right, #b3765280, #b376524d); }
+.beacon {
+  position: absolute;
+  left: 1px;
+  width: .6em;
+  height: .6em;
+  background: #ffd583;
+  box-shadow: 0 0 0 3px #291725, 0 0 0 4px #df985c, 0 0 14px 3px #ffa24390;
+  transform: translateX(-50%) rotate(45deg);
+}
+.month summary [data-icon] { color: #ffc87a; font-size: .82em; transform: rotate(180deg); transition: .2s; }
+.month:not([open]) summary [data-icon] { transform: none; }
+.ticket {
+  --print: #683320;
+  --stub: 14%;
+  --notch: 9px;
+  position: relative;
+  display: flex;
+  margin-top: clamp(19px, 1.6vw, 34px);
+  min-height: clamp(124px, 10vw, 225px);
+  color: var(--print);
+  line-height: 1.4;
+  transition: transform .22s;
+  clip-path: var(--corner);
+  background: linear-gradient(102deg, #f6c480, #ffdfa4 38%, #ffdc99 68%, #f7c37a);
+  mask: radial-gradient(circle at calc(100% - var(--stub)) 0, transparent var(--notch), #000 calc(var(--notch) + 1px)), radial-gradient(circle at calc(100% - var(--stub)) 100%, transparent var(--notch), #000 calc(var(--notch) + 1px));
+  mask-composite: intersect;
+}
+.ticket:hover, .ticket:focus-visible { color: #371718; transform: translateY(-3px); filter: brightness(1.05); }
+.ticket::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  pointer-events: none;
+  border: 1px solid #a44a2a6b;
+  clip-path: var(--corner);
+}
+.ride { display: flex; align-items: center; position: relative; flex: 1; min-width: 0; }
+.date {
+  font-size: clamp(13px, 1.08vw, 22px);
+  display: grid;
+  place-items: center;
+  gap: .32em;
+  min-width: 15%;
+  color: #723521;
+  position: relative;
+  letter-spacing: .12em;
+}
+.date::after { content: ""; position: absolute; width: 1px; background: #ac633f7c; right: 0; inset-block: 3%; }
+.date b { font: clamp(48px, 4.3vw, 86px)/.78 Jersey, monospace; letter-spacing: 0; }
+.name { margin-left: 4%; position: relative; z-index: 1; max-width: 47%; overflow-wrap: anywhere; }
+.ticket .details { color: #86411f; font-size: clamp(13px, 1vw, 20px); font-weight: 550; }
+.ticket .details em { background: #f5c77f; color: #87351c; border-color: #ac552bba; }
+.ticket h3 {
+  letter-spacing: .04em;
+  margin: .5em 0 0;
+  font-size: clamp(20px, 1.8vw, 34px);
+  font-weight: 700;
+  color: #491f1c;
+}
+.steamprint {
+  position: absolute;
+  right: 0;
+  bottom: 19%;
+  width: 34%;
+  opacity: .72;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 36%, #000 96%, transparent);
+}
+.steamprint img {
+  display: block;
+  width: 124%;
+  image-rendering: pixelated;
+  filter: grayscale(1) sepia(1) brightness(.84);
+  mix-blend-mode: multiply;
+  position: relative;
+  left: -18%;
+}
+.steamprint i {
+  display: block;
+  border-block: 2px solid #77371f;
+  height: 6px;
+  background: repeating-linear-gradient(to right, #773819 0px 4px, transparent 4px 11px);
+}
+.stub {
+  flex: 0 0 var(--stub);
+  display: grid;
+  place-items: center;
+  background: #ee9c4d61;
+  border-left: 2px dashed #aa552c98;
+}
+.stub [data-icon] { display: none; }
+.seal {
+  width: 62%;
+  aspect-ratio: 1;
+  transform: rotate(-13deg);
+  border: 2px solid;
+  border-radius: 50%;
+  color: #923827;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: .82;
+  box-shadow: inset 0 0 0 3px #f3b266, inset 0 0 0 4px #963c29;
+  flex-shrink: 0;
+}
+.seal img {
+  width: 39%;
+  filter: grayscale(1) sepia(1) saturate(4) hue-rotate(-33deg) brightness(.84);
+  mix-blend-mode: multiply;
+}
+.seal span { font: 1.1vw/.95 Jersey, monospace; letter-spacing: .08em; }
+.months { min-width: 0; }
+.month + .month { margin-top: 1.8em; }
+.archive-map + .archive-map { border-top: 1px solid var(--rule); }
+.ticket .book-title { margin-left: -.44em; }
+.ticket .name { padding-block: 16px; }
+
+@media (max-width: 1100px) {
+  .seal span { font-size: 13px; }
+}
+
+@media (max-width: 930px) {
+  .archive-map { grid-template-columns: 21% 1fr; }
+  .year h2 { font-size: 16px; }
+  .year h2 span { font-size: 43px; }
+  .year p { padding-left: 2.7em; }
+  .month { padding-left: 24px; }
+  .ticket h3 { font-size: 18px; }
+  .steamprint { width: 23%; }
+  .ticket .date { min-width: 16%; }
+  .name { max-width: 55%; }
+}
+
+@media (max-width: 760px) {
+  .platform::after { height: clamp(104px, 31vw, 200px); opacity: .93; }
+  .archive-map { display: block; padding: 30px 0 max(65px, 19vw); }
+  .year { display: flex; align-items: center; justify-content: space-between; }
+  .year h2 { font-size: 17px; }
+  .year h2 [data-icon] { font-size: 1.4em; }
+  .year h2 span { font-size: 42px; }
+  .year p { margin: 0; padding: 0; font-size: 13px; }
+  .month { margin-top: 14px; padding: 0; }
+  .month::before { left: 12px; top: -18px; height: 38px; }
+  .month summary { height: 54px; padding-left: 37px; font-size: 18px; list-style: none; cursor: pointer; }
+  .beacon { left: 13px; width: 9px; height: 9px; }
+  .ticket { margin-top: 10px; --stub: 15%; min-height: 132px; --notch: 7px; }
+  .ride {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-content: start;
+    gap: 0 10px;
+    padding: 22px 15px max(38px, 9.5vw);
+  }
+  .name { display: contents; }
+  .date { display: flex; font-size: 12px; min-width: 0; line-height: 1; gap: 7px; width: fit-content; }
+  .date b { font-size: 37px; }
+  .date::after { display: none; }
+  .date span { letter-spacing: .04em; font-size: 13px; }
+  .ticket h3 { grid-column: 1 / -1; font-size: clamp(16px, 4.55vw, 23px); margin: .63em 0 .57em; letter-spacing: .023em; }
+  .ticket .details { font-size: 12px; gap: .65em; justify-content: flex-end; }
+  .steamprint { width: 58%; bottom: 13px; right: 14px; opacity: .65; }
+  .steamprint img { width: 104%; left: -3%; }
+  .steamprint i { height: 4px; border-width: 1px; }
+  .stub { grid-template-rows: 1fr 40%; border-width: 1px; }
+  .seal {
+    width: 78%;
+    margin-top: 14px;
+    border-width: 1px;
+    box-shadow: inset 0 0 0 2px #f3b266, inset 0 0 0 3px #963c29;
+  }
+  .seal span { font-size: 9px; }
+  .stub [data-icon] { display: flex; margin-top: -14px; }
+  .month + .month { margin-top: 14px; }
+}
+
+@media (max-width: 374px) {
+  .ticket .ride { padding-inline: 11px; }
+  .ticket h3 { font-size: 15.5px; }
+  .date { gap: 4px; }
+  .seal span { display: none; }
+}
+
+@media (min-width: 761px) and (max-aspect-ratio: 5/4) {
+  .archive-map { grid-template-columns: 24% 1fr; }
+  .platform::after { height: 32vw; }
+}
+
+@media (min-width: 761px) and (max-width: 1000px) and (orientation: portrait) {
+  .ticket { min-height: 144px; }
+  .ticket h3 { font-size: 19px; }
+  .steamprint { bottom: 14%; width: 24%; }
+  .month::before { top: 1.4em; }
+  .seal { width: 77%; }
+  .year h2 span { font-size: 42px; }
+}
+
+@media (min-width: 560px) and (max-width: 760px) {
+  .ticket { min-height: 154px; }
+  .ticket .ride { padding: 22px 24px max(44px, 6vw); }
+  .steamprint { width: 41%; bottom: 11px; }
+}
+
+@media (min-width: 470px) and (max-width: 559px) {
+  .steamprint { width: 45%; }
+  .ticket { min-height: 152px; }
+}

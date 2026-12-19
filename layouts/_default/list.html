@@ -1,29 +1,86 @@
 {{ define "main" }}
-  <section class="page">
-    <h1>{{ .Title }}</h1>
-    <nav class="filters" aria-label="浏览文章">
-      <a href="/posts/" {{ if eq .Section "posts" }}aria-current="page"{{ end }}>全部文章</a>
-      <a href="/categories/" {{ if eq .Section "categories" }}aria-current="page"{{ end }}>分类</a>
-      <a href="/tags/" {{ if eq .Section "tags" }}aria-current="page"{{ end }}>标签</a>
-    </nav>
-    {{ if eq .Kind "taxonomy" }}
-      {{ if .Data.Terms }}
-        <ul class="terms">
-          {{ range .Data.Terms.Alphabetical }}
-            <li><a href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <small>{{ .Count }}</small></a></li>
+  {{ $terms := in (slice "taxonomy" "term") .Kind }}
+  {{ $posts := .RegularPages.ByDate.Reverse }}
+  {{ if eq .Kind "taxonomy" }}
+    {{ $posts = (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+  {{ end }}
+  <section id="posts" class="sheet">
+    <div class="scene desk">
+      <div class="painting">
+        <div class="landscape">
+          <i class="shine"></i>
+          <i class="blink"></i>
+          <button type="button" class="secret journal-cat" aria-label="摸摸橘猫" hidden></button>
+        </div>
+      </div>
+      <div class="heading">
+        <h1 aria-label="{{ .Title }}">Journal<i class="spark"></i></h1>
+        <p>写在阁楼里的故事与手记。</p>
+        {{ if $posts }}
+          <search class="field" id="lookup" hidden>
+            {{ partial "icon.html" "lens" }}
+            <input id="search" type="search" autocomplete="off" aria-label="搜索文章" placeholder="搜索文章">
+            <button type="button" aria-label="清空搜索">×</button>
+            <kbd>/</kbd>
+          </search>
+        {{ end }}
+      </div>
+    </div>
+    <div class="library wide">
+      <div class="shelf-bar">
+        <nav class="tabs" aria-label="浏览文章">
+          <a href="/posts/" {{ if not $terms }}aria-current="page"{{ end }}><img src="/images/book.png" alt="">全部文章</a>
+          <a href="/categories/" {{ if eq .Section "categories" }}aria-current="page"{{ end }}>{{ partial "icon.html" "folder" }}分类</a>
+          <a href="/tags/" {{ if eq .Section "tags" }}aria-current="page"{{ end }}>{{ partial "icon.html" "tag" }}标签</a>
+        </nav>
+        {{ if $posts }}
+          <button class="small-search" aria-label="搜索文章" aria-controls="lookup" aria-expanded="false" hidden>{{ partial "icon.html" "lens" }}</button>
+          <div class="display-mode" role="group" aria-label="文章视图" hidden>
+            <button aria-label="图文视图" title="图文视图" data-mode="art" aria-pressed="true">{{ partial "icon.html" "art" }}</button>
+            <button aria-label="列表视图" title="列表视图" data-mode="list" aria-pressed="false">{{ partial "icon.html" "list" }}</button>
+          </div>
+        {{ end }}
+      </div>
+      {{ if $terms }}
+        <nav class="options" aria-label="{{ if eq .Section "tags" }}选择标签{{ else }}选择分类{{ end }}">
+          {{ $taxonomy := .CurrentSection }}
+          {{ if eq .Kind "term" }}{{ $taxonomy = .Parent }}{{ end }}
+          {{ range $taxonomy.Data.Terms.Alphabetical }}
+            <a href="{{ .Page.RelPermalink }}" {{ if eq .Page.RelPermalink $.RelPermalink }}aria-current="page"{{ end }}>{{ .Page.Title }}<small>{{ .Count }}</small></a>
+          {{ else }}
+            {{ partial "empty.html" (cond (eq $.Section "categories") "还没有分类" "还没有标签") }}
+          {{ end }}
+        </nav>
+      {{ end }}
+      {{ with $posts }}
+        <p class="results" role="status"></p>
+        <ul class="entries">
+          {{ range $i, $post := . }}
+            <li>
+              <a class="entry" href="{{ .RelPermalink }}">
+                {{ with .Params.cover }}
+                  <div class="cover">
+                    <img class="illustration" alt="" src="{{ $post.Params.thumbnail | default . | relURL }}" {{ if $i }}loading="lazy"{{ end }}>
+                    <i class="blink"></i>
+                  </div>
+                {{ end }}
+                <div class="blurb">
+                  {{ partial "post-meta.html" (dict "post" . "view" "list") }}
+                  <h2{{ if hasPrefix .LinkTitle "《" }} class="book-title"{{ end }}>{{ .LinkTitle }}</h2>
+                  {{ partial "summary.html" . }}
+                  <span class="read">阅读手记{{ partial "icon.html" "arrow" }}</span>
+                </div>
+              </a>
+            </li>
           {{ end }}
         </ul>
+        <div id="nohit" hidden>
+          {{ partial "empty.html" "没有找到相关文章" }}
+          <button type="button">清空搜索</button>
+        </div>
       {{ else }}
-        {{ partial "empty.html" (printf "还没有%s" .Title) }}
+        {{ if not $terms }}{{ partial "empty.html" "还没有文章" }}{{ end }}
       {{ end }}
-    {{ else }}
-      {{ if eq .Section "posts" }}
-        <search hidden>
-          <input id="search" type="search" placeholder="搜索文章" aria-label="搜索文章" autocomplete="off">
-          <p role="status"></p>
-        </search>
-      {{ end }}
-      {{ partial "entries.html" .RegularPages.ByDate.Reverse }}
-    {{ end }}
+    </div>
   </section>
 {{ end }}

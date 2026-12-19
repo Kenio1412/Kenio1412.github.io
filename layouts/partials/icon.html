@@ -1,0 +1,39 @@
+<svg data-icon="{{ . }}" aria-hidden="true" viewBox="0 0 16 16" shape-rendering="crispEdges" fill-rule="evenodd">
+  {{ if eq . "lens" }}
+    <path fill="currentColor" d="M3 1h7v1h2v2h1v6h-2v2H9v1H4v-1H2v-2H1V4h1V2h1zm1 2v1H3v5h1v1h1v1h4v-1h1V9h1V4h-1V3zm6 9 2-2 1 1v1h1v1h1v1h1v2h-2v-1h-1v-1h-1v-1h-2z"/>
+  {{ else if eq . "arrow" }}
+    <path fill="currentColor" d="M8 1h2v2h2v2h2v2h2v2h-2v2h-2v2h-2v2H8v-2h2v-2h2V9H0V7h12V5h-2V3H8z"/>
+  {{ else if eq . "external" }}
+    <path fill="currentColor" d="M5 2h9v9h-2V6h-2v2H8v2H6v2H4v2H2v-2h2v-2h2V8h2V6h2V4H5z"/>
+  {{ else if eq . "angle" }}
+    <path fill="currentColor" d="M1 5h2v2h2v2h2v2h2V9h2V7h2V5h2v3h-2v2h-2v2H9v1H7v-1H5v-2H3V8H1z"/>
+  {{ else if eq . "chevron" }}
+    <path fill="currentColor" d="M3 1h4v2h2v2h2v2h2v2h-2v2H9v2H7v2H3v-2h2v-2h2V9h2V7H7V5H5V3H3z"/>
+  {{ else if eq . "list" }}
+    <path fill="currentColor" d="M1 2h3v3H1zm5 0h9v3H6zM1 7h3v3H1zm5 0h9v3H6zM1 12h3v3H1zm5 0h9v3H6z"/>
+  {{ else if eq . "art" }}
+    <path fill="currentColor" d="M1 2h14v12H1zm2 2v7h1V9h2V7h2v2h2v2h1v-1h2V4zm7 1h2v2h-2z"/>
+  {{ else if eq . "paw" }}
+    <path fill="currentColor" d="M1 6h2v4H1zm3-4h3v5H4zm5 0h3v5H9zm4 4h2v4h-2zm-8 4h1V8h4v2h1v1h2v3h-1v1H4v-1H3v-3h2z"/>
+  {{ else if eq . "folder" }}
+    <path fill="#c06c2c" d="M1 2h6v2h7v1h1v8h-1v1H1z"/>
+    <path fill="#ffd381" d="M1 2h6v1H1zm6 2h7v1H7zM2 6h14v4H2z"/>
+    <path fill="#f49839" d="M2 7h14v2h-1v4H3v-1H2z"/>
+    <path fill="#ffe3a3" d="M3 3h3v1H3zm0 3h11v1H3z"/>
+  {{ else if eq . "tag" }}
+    <path fill="#ae5d37" d="M1 1h8v2h2v2h2v2h2v3h-2v2h-2v2h-1v1H7v-2H5v-2H3V9H1z"/>
+    <path fill="#f19d47" d="M1 1h7v1h1v1h1v1h1v1h1v1h1v1h1v3h-2v2h-2v2H8v-1H7v-1H6v-1H5v-1H4V9H3V8H1zM3 3v3h3V3z"/>
+    <path fill="#ffdd87" d="M1 1h7v1H2v6H1zM8 2h1v1H8zm1 1h1v1H9z"/>
+  {{ else if eq . "calendar" }}
+    <path fill="#ac5429" d="M1 3h14v12H1z"/>
+    <path fill="#ffde9d" d="M2 5h12v9H2z"/>
+    <path fill="#e7723a" d="M1 3h14v3H1z"/>
+    <path fill="#ffb24b" d="M3 1h2v3H3zm8 0h2v3h-2z"/>
+    <path fill="#954321" d="M4 8h2v2H4zm3 0h2v2H7zm3 0h2v2h-2zm-6 3h2v2H4zm3 0h2v2H7z"/>
+  {{ else if eq . "mail" }}
+    <path fill="#7b341f" d="M0 3h16v11H0z"/>
+    <path fill="#fff1b9" d="M1 4h14v9H1z"/>
+    <path fill="#d67734" d="M1 4h2v1h2v1h2v1h2V6h2V5h2V4h2v1h-2v1h-2v1H9v2H7V7H5V6H3V5H1zM1 11h2v-1h2V9h1v1H5v1H3v1H1zm9-2h1v1h2v1h2v1h-2v-1h-2v-1h-1z"/>
+    <path fill="#b73516" d="M6 7h4v3H6z"/>
+  {{ end }}
+</svg>
