@@ -20,7 +20,7 @@ function play(effects, walk) {
   const options = { passive: true, signal: events.signal }
   const leaves = []
   let scale, left, right
-  let pointer, held, vortex
+  let pointer, tap, held, vortex
   let trail = []
   let time = 0
   let frame
@@ -147,7 +147,10 @@ function play(effects, walk) {
   }
   attic.addEventListener('pointermove', move, options)
   attic.addEventListener('pointerdown', event => {
-    if (event.isPrimary) pointer = localPoint(event)
+    if (!event.isPrimary) return
+    pointer = localPoint(event)
+    // A quick tap can send pointerleave before the kitten's next frame.
+    if (event.pointerType === 'touch') tap = pointer
   }, options)
   attic.addEventListener('pointerleave', leave, options)
   attic.addEventListener('pointercancel', leave, options)
@@ -278,7 +281,8 @@ function play(effects, walk) {
       leaf.el.style.opacity = leaf.rest ? Math.min(1, leaf.rest - time) : Math.max(0, Math.min(1, (leaf.y + 18) / 55))
     }
     // Draw contact at this frame's leaf position before applying the bounce.
-    cat.update(dt, pointer, leaves, night)
+    cat.update(dt, pointer || tap, leaves, night)
+    tap = null
     frame = requestAnimationFrame(animate)
   }
 

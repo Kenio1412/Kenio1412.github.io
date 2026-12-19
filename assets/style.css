@@ -227,16 +227,22 @@ a:hover, a[aria-current], button:hover { color: var(--accent); }
   content: "";
   position: absolute;
   bottom: 100%;
-  left: 26%;
-  width: 23%;
-  height: 48%;
-  background: linear-gradient(#ffe6a7 45%, #ed883e 45%);
-  clip-path: polygon(0 100%,0 18%,17% 18%,17% 0,83% 0,83% 18%,100% 18%,100% 100%);
-  animation: reach .95s .35s both;
+  left: 25%;
+  width: 24%;
+  height: 56%;
+  transform-origin: 50% 100%;
+  background:
+    linear-gradient(#c97742 0 0) 33% 0 / 8% 19% no-repeat,
+    linear-gradient(#c97742 0 0) 67% 0 / 8% 19% no-repeat,
+    linear-gradient(#fff0bf 10%, #ffe6a7 10% 41%, #ffbd6d 41% 50%, #ed883e 50% 70%, #b85423 70% 80%, #ed883e 80%);
+  clip-path: polygon(12% 100%,12% 56%,0 56%,0 12%,16% 12%,16% 0,84% 0,84% 12%,100% 12%,100% 52%,88% 52%,88% 100%);
+  animation: reach .9s .35s ease-in-out both;
 }
 @keyframes reach {
-  0%, 100% { transform: translateY(100%); }
-  50% { transform: translateY(0) rotate(-12deg); }
+  0%, 100% { transform: translateY(105%) rotate(9deg); }
+  32% { transform: translateY(3%) rotate(12deg); }
+  52% { transform: translateY(-7%) rotate(-19deg); }
+  68% { transform: translateY(12%) rotate(-13deg); }
 }
 .greeting h1 {
   font: 6.8vw/.78 Jersey, monospace;

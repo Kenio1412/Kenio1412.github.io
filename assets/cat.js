@@ -30,7 +30,7 @@ export function createCat(room, scene, effects, walk) {
   let gazeY = 0
   let open = false
   let lookUntil = 0
-  const head = new Path2D('M1560 535L1557 510L1581 524L1599 523L1611 509Q1624 507 1631 539Q1643 565 1621 581Q1594 607 1559 588Q1535 570 1560 535')
+  const head = new Path2D('M1559 535L1555 506L1581 523L1599 523L1611 509Q1624 507 1631 539Q1643 565 1621 581Q1594 607 1559 588Q1535 570 1559 535')
   const tail = new Path2D('M1615 592Q1617 577 1640 580L1693 586L1684 605L1630 604Q1615 603 1615 592')
 
   function paintPart(path, dx, dy, angle, cx, cy) {
@@ -53,20 +53,30 @@ export function createCat(room, scene, effects, walk) {
     ctx.fill(new Path2D(path))
   }
 
-  // The same rounded foreleg slides out from under the cheek. The head
-  // covers the upper leg, so only the wrist and toes clear the sill.
-  function frontPaw(x, y, angle) {
+  function frontPaw({ x, y, curl }) {
     ctx.save()
     ctx.beginPath()
     ctx.roundRect(1470, 500, 119, 96, 12)
     ctx.clip()
+    // The shadow softens as the paw lifts off the blanket.
+    ctx.fillStyle = 'rgba(57, 12, 16, ' + Math.max(0, .42 - (584 - y) * .012) + ')'
+    ctx.beginPath()
+    ctx.ellipse(x + 6, 594, 20, 4, 0, 0, Math.PI * 2)
+    ctx.fill()
+
+    // Keep the foreleg rooted under the chest. The toes pivot separately
+    // around the wrist, so they can curl below the leg on the way back.
     ctx.translate(Math.round(x), Math.round(y))
-    ctx.rotate(angle)
-    fill('M-14 3Q-15 -9 -4 -11Q9 -14 22 -10Q40 -19 80 -10L80 10Q39 5 17 12Q-10 17 -14 3', '#60201b')
-    fill('M-8 1Q-4 -12 20 -9Q44 -18 80 -9L80 8Q41 2 17 10L0 11Z', '#b54919')
+    ctx.rotate(Math.atan2(584 - y, 1586 - x))
+    fill('M0 -9Q11 -13 22 -10Q40 -19 91 -10L91 10Q39 5 17 12Q5 14 0 10Z', '#60201b')
+    fill('M0 1Q3 -12 20 -9Q44 -18 91 -9L91 8Q41 2 17 10L0 11Z', '#b54919')
     fill('M2 -8Q19 -6 31 -12Q46 -16 65 -10L60 1Q38 -3 19 6L4 6Z', '#ee812b')
     fill('M13 -9Q26 -12 46 -14L32 -10L17 -5Z', '#ffb149')
     fill('M23 -10Q25 -6 23 0Q30 -4 30 -12 M37 -13Q39 -8 36 -3Q43 -6 44 -14', '#a84015')
+    ctx.translate(8, 0)
+    ctx.rotate(curl)
+    ctx.translate(-8, 0)
+    fill('M-14 3Q-15 -9 -4 -11Q9 -14 16 -9L4 -7L4 9L10 11Q-10 17 -14 3', '#60201b')
     fill('M-13 3Q-13 -10 -3 -10Q10 -13 18 -8Q10 -6 13 0L10 -1L11 6L8 4L10 11Q-10 15 -13 3', '#ec995f')
     fill('M-13 2Q-12 -10 0 -10L13 -9L8 -6L11 -6L6 -1L7 5L3 4Q-8 10 -13 2', '#ffd195')
     fill('M-12 -1Q-11 -10 2 -10L7 -9L2 -7Q-6 -7 -12 -1', '#fff0bf')
@@ -77,29 +87,32 @@ export function createCat(room, scene, effects, walk) {
   function draw(nuzzle, paw, shakeAngle, yawn) {
     ctx.clearRect(1440, 430, 350, 193)
     const lift = Math.round(7 * alert + 4 * nuzzle + 8 * paw.lift)
-    const lean = Math.round(-3 * nuzzle - 2 * paw.lift)
+    const lean = Math.round(-3 * nuzzle + paw.lean)
+    const tilt = shakeAngle - nuzzle * .083 + paw.tilt
     const flick = Math.max(0, Math.sin(time * 1.35)) ** 6
     if (flick > .04) paintPart(tail, 0, 0, .055 * flick, 1693, 595)
 
     const brown = '#411720'
     if (lift || shakeAngle) {
-      // Backfill the small strip of window and blanket exposed by the chin.
+      // Backfill the strip of window and blanket exposed by the ear and chin.
       ctx.save()
-      ctx.clip(new Path2D('M1554 509H1570V591Q1546 585 1545 565L1554 537Z'))
-      ctx.drawImage(scene, 1520, 509, 25, 82, 1545, 509, 25, 82)
+      ctx.clip(new Path2D('M1554 506H1570V591Q1546 585 1545 565L1554 537Z'))
+      ctx.drawImage(scene, 1539, 506, 14, 31, 1554, 506, 16, 31)
+      ctx.drawImage(scene, 1520, 537, 25, 54, 1545, 537, 25, 54)
       ctx.restore()
       fill('M1561 568Q1568 601 1614 594L1632 562Z', '#973918')
       fill('M1566 570Q1572 600 1615 588L1627 564Z', '#e98038')
       fill('M1564 570Q1569 594 1608 589L1614 585L1609 586L1620 577L1616 579L1625 566Z', '#ffbf84')
-      frontPaw(paw.x, paw.y, paw.angle)
+      frontPaw(paw)
       fill('M1580 586Q1589 572 1618 579L1614 593Q1577 602 1580 586', '#ce6a39')
       fill('M1581 586Q1586 578 1609 582L1604 590Q1587 598 1581 586', '#ffbf84')
       fill('M1588 595L1589 589L1590 595 M1595 594L1596 589L1597 594', '#b85a2c')
-      paintPart(head, lean, -lift, shakeAngle - nuzzle * .083 - paw.lift * .04, 1590, 567)
+      paintPart(head, lean, -lift, tilt, 1590, 567)
     }
     if (alert > .45 && !shakeAngle && !nuzzle && !yawn && time % 3.8 > .15) {
-      for (const x of [1559 + lean, 1591 + lean]) {
-        const y = 567 - lift
+      for (const offset of [-31, 1]) {
+        const x = 1590 + lean + offset
+        const y = 567 - lift + Math.round(offset * Math.sin(tilt))
         rect(x - 4, y - 6, 8, 12, brown)
         rect(x - 6, y - 4, 12, 8, brown)
         rect(x - 4 + gazeX, y - 4 + gazeY, 4, 4, '#fff9d5')
@@ -131,28 +144,33 @@ export function createCat(room, scene, effects, walk) {
 
   function petCat() {
     chasing = null
-    bat = -5
     pet = time
     awakeUntil = time + 7
   }
   button.addEventListener('click', petCat)
 
-  function pawPose() {
-    const age = time - bat
-    const rest = { x: 1571, y: 584, angle: 0, lift: 0 }
-    if (age >= .65) return rest
-    // Wind up, flick down through the leaf, then settle on the blanket.
-    const lift = Math.sin(Math.PI * age / .65)
-    const reach = age < .11 ? 0 : age < .24
-      ? Math.sin((age - .11) / .13 * Math.PI / 2)
-      : (1 + Math.cos((age - .24) / .41 * Math.PI)) / 2
-    const arc = Math.sin(Math.PI * Math.min(1, age / .42))
-    const rise = (rest.y - aimY) * reach * arc
+  const rest = { x: 1571, y: 584, curl: 0, lift: 0, lean: 0, tilt: 0 }
+  function pawPose(age) {
+    if (age >= .86) return rest
+    function ease(start, end) {
+      const t = Math.max(0, Math.min(1, (age - start) / (end - start)))
+      return t * t * (3 - 2 * t)
+    }
+    // Lift the chin first. Lead the swat with the wrist, then let the
+    // toes uncurl at contact and trail on a lower, slower return arc.
+    const tuck = ease(0, .09) - ease(.09, .18)
+    const reach = ease(.09, .30) - ease(.38, .79)
+    const lift = ease(.035, .235) - ease(.285, .54)
+    const arc = ease(.075, .175) - ease(.175, .30)
+    const fold = ease(.32, .49) - ease(.49, .74)
+    const lean = ease(.12, .36) - ease(.42, .80)
     return {
-      x: rest.x + (aimX - rest.x) * reach,
-      y: rest.y - rise,
-      angle: rise / 62,
-      lift
+      x: rest.x + 3 * tuck + (aimX - rest.x) * reach,
+      y: rest.y + (aimY - rest.y) * lift - 7 * arc - 9 * fold,
+      curl: -.52 * arc + .12 * lift - .48 * fold,
+      lift: ease(0, .18) - .32 * lean - ease(.4, .86),
+      lean: 2 * tuck - 5 * lean,
+      tilt: .055 * lift - .06 * lean
     }
   }
 
@@ -164,11 +182,12 @@ export function createCat(room, scene, effects, walk) {
     }
     const peeking = walk.found || (!walk.away && time < peekUntil)
     if (peeking && pointer && pointer.y > 660 && Math.abs(pointer.x - kitten.center) < 136) {
-      hiddenUntil = time + .8
+      // Let the kitten finish its little swipe even on a brief pointer pass.
+      hiddenUntil = Math.max(hiddenUntil, time + (time < hiddenUntil ? .8 : 1.28))
     }
     const hiding = time < hiddenUntil
     kitten.style.transform = !peeking || hiding ? 'translateY(110%)' : 'translateY(0)'
-    kitten.classList.toggle('paw', peeking && hiding)
+    kitten.classList.toggle('paw', hiding)
     if (walk.away) return
     if (effects.open !== open) {
       open = effects.open
@@ -192,13 +211,15 @@ export function createCat(room, scene, effects, walk) {
       } else if (leaf.x > 1494 && leaf.x <= 1552 && leaf.y > 530 && leaf.y < 588) {
         bat = time
         chasing = leaf
-        aimX = Math.max(1508, Math.min(1528, leaf.x))
-        aimY = Math.max(560, Math.min(583, leaf.y + 16))
+        aimX = Math.max(1504, Math.min(1536, leaf.x))
+        aimY = Math.max(549, Math.min(578, leaf.y + 16))
       }
     }
-    const paw = pawPose()
-    if (time - bat > .34) chasing = null
-    if (chasing && time - bat > .15 && Math.hypot(chasing.x - paw.x, chasing.y - paw.y) < 25) {
+    const age = time - bat
+    const paw = pawPose(age)
+    if (age > .36) chasing = null
+    if (chasing) target = chasing
+    if (chasing && age >= .16 && Math.hypot(chasing.x - paw.x, chasing.y - paw.y) < 22) {
       chasing.launch(-375, -280)
       chasing = null
     }
@@ -209,7 +230,7 @@ export function createCat(room, scene, effects, walk) {
       gazeY = Math.sign(target.y - 564) * 2
     }
     alert += ((time < awakeUntil ? 1 : 0) - alert) * Math.min(1, dt * 7)
-    if (!paw.lift && time - lastDraw < 1 / 24) return
+    if (paw === rest && time - lastDraw < 1 / 24) return
     lastDraw = time
     const pulse = (start, duration) => time - start < duration ? Math.sin((time - start) / duration * Math.PI) : 0
     const yawn = awakeUntil && time > awakeUntil ? Math.round(pulse(awakeUntil, .85) * 11) : 0
