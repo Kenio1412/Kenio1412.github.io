@@ -125,8 +125,8 @@
   #imprint { inset: auto 18px 12px; }
   #chest { padding: 20px; }
 }
-@media (max-width: 680px) {
-  .attic.dreaming .room { animation: follow-train 2.5s 1.2s ease-in-out both; }
+@media (max-width: 680px) and (prefers-reduced-motion: no-preference) {
+  .attic.dreaming.desk-view .room { animation: follow-train 2.5s 1.2s ease-in-out both; }
   @keyframes follow-train { to { translate: -40% 0; } }
 }
 @media (max-width: 360px) {

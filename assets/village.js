@@ -1,4 +1,5 @@
 import { engine } from './pixels'
+import { createConstellation } from './constellation'
 
 // The painting uses a fixed coordinate system. Clip the weather to the panes
 // so precipitation stays behind the frame, the flower pot and the cat.
@@ -49,6 +50,8 @@ function drawSash(ctx, opening) {
 
 export function createVillage(canvas) {
   const room = canvas.closest('.room')
+  const attic = room.closest('.attic')
+  const constellation = createConstellation()
   const ctx = canvas.getContext('2d')
   ctx.translate(-1140, 0)
   const drops = Array.from({length: 144}, () => ({
@@ -205,6 +208,8 @@ export function createVillage(canvas) {
     ctx.clearRect(1140, 0, 830, 600)
     ctx.save()
     ctx.clip(panes)
+    const showStars = phase === 'midnight' && room.classList.contains('unlit') && !attic.classList.contains('desk-view')
+    constellation(ctx, showStars, t, still)
     lights(t, t - entered, still)
     if (!still) {
       sky(t)

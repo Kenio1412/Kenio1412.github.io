@@ -79,6 +79,7 @@ function prepareJournal(dream) {
 export function setupControls(attic, effects) {
   const room = attic.querySelector('.room')
   const explore = attic.querySelector('#explore')
+  const mobile = matchMedia('(max-width: 539px), (max-width: 680px) and (max-aspect-ratio: 4/3)')
   const dream = setupDream(room, effects, deskView)
   const openJournal = prepareJournal(dream)
   prepareLetter()
@@ -94,15 +95,22 @@ export function setupControls(attic, effects) {
     const actual = weather === 'auto' ? climate[hour % climate.length] : weather
     for (const button of weatherButtons) {
       button.setAttribute('aria-pressed', weather === button.value)
-      if (actual === button.value) weatherTitle.textContent = '窗外 · ' + button.textContent
+      if (actual === button.value) {
+        weatherTitle.textContent = '窗外 · ' + button.textContent
+        document.querySelector('#weather-label').textContent = ' · ' + button.textContent
+      }
     }
     effects.setWeather(actual)
   }
 
   function deskView(on) {
+    on = on && mobile.matches
     attic.classList.toggle('desk-view', on)
-    explore.lastChild.textContent = on && matchMedia('(max-width: 680px)').matches ? '回到窗边' : '探索阁楼'
+    explore.querySelector('span').textContent = on ? '回到窗边' : '探索阁楼'
+    explore.setAttribute('aria-haspopup', on ? 'false' : 'dialog')
+    effects.refreshStill()
   }
+  mobile.addEventListener('change', () => deskView(false))
 
   for (const button of weatherButtons) {
     button.onclick = () => {
@@ -117,6 +125,8 @@ export function setupControls(attic, effects) {
   setInterval(updateWeather, 60000)
   document.addEventListener('visibilitychange', updateWeather)
   explore.hidden = false
+  document.querySelector('#forecast').hidden = false
+  document.querySelector('#theme').setAttribute('aria-describedby', 'weather-label')
   explore.onclick = () => {
     if (attic.classList.contains('desk-view')) deskView(false)
     else explorer.showModal()
@@ -144,12 +154,13 @@ export function setupControls(attic, effects) {
       if (event.defaultPrevented) return
       if (explorer.open) {
         explorer.close()
-        deskView(['lamp', 'coffee'].includes(action) && matchMedia('(max-width: 680px)').matches)
+        deskView(['lamp', 'coffee'].includes(action))
       }
       switch (action) {
         case 'lamp':
           effects.lamp = !effects.lamp
           room.classList.toggle('unlit', !effects.lamp)
+          effects.refreshStill()
           if (!reduced.matches) {
             room.querySelector('.lamplight').animate(
               [0, .85, .15, .7, .08, 1].map(value => ({ opacity: effects.lamp ? 1 - value : value })),

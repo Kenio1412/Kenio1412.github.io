@@ -38,10 +38,11 @@ function updateLight() {
 
   const button = document.querySelector('#theme')
   if (!button) return
-  const options = document.querySelectorAll('#lights button')
+  const options = document.querySelectorAll('#lights button[value]')
   for (const option of options) {
     option.setAttribute('aria-pressed', option.value === preference)
     if (option.value === phase) {
+      document.querySelector('#phase-label').textContent = option.textContent
       const label = '阁楼光线：' + (preference === 'auto' ? '跟随时间 · ' : '') + option.textContent
       button.setAttribute('aria-label', label)
       button.title = label
@@ -62,6 +63,13 @@ document.addEventListener('DOMContentLoaded', () => {
   menu.addEventListener('click', event => {
     const option = event.target.closest('button')
     if (!option) return
+    if (option.id === 'forecast') {
+      toggle(false)
+      button.focus()
+      document.querySelector('#explorer').showModal()
+      document.querySelector('.weather-options [aria-pressed=true]').focus()
+      return
+    }
     preference = option.value
     try { localStorage.setItem('kenio-theme', preference) } catch {}
     updateLight()

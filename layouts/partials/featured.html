@@ -1,0 +1,20 @@
+<a class="story" href="{{ .RelPermalink }}">
+  <div class="story-copy">
+    <div class="story-kicker">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+      {{ with .Params.categories }}<span>{{ index . 0 }}</span>{{ end }}
+      {{ if .Params.spoiler }}<strong>含剧透</strong>{{ end }}
+    </div>
+    <h3{{ if hasPrefix .LinkTitle "《" }} class="book-title"{{ end }}>{{ .LinkTitle }}</h3>
+    {{ with .Summary }}
+      {{ $summary := . | plainify | replaceRE "\\s+" " " | strings.TrimSpace | truncate 66 }}
+      {{ $lead := replaceRE "([。！？]).*$" "$1" $summary }}
+      <p>{{ $lead }}{{ with strings.TrimPrefix $lead $summary }}<span>{{ . }}</span>{{ end }}</p>
+    {{ end }}
+    <span class="read">阅读手记</span>
+  </div>
+  <div class="valley" aria-hidden="true">
+    <img class="express" src="/images/express.png" alt="" width="244" height="32">
+    <canvas width="480" height="150"></canvas>
+  </div>
+</a>

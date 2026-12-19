@@ -3,6 +3,7 @@ import { lightRoom } from './lighting'
 import { createAmbience } from './ambience'
 import { setupControls } from './room-controls'
 import { createWalk } from './pawprints'
+import { animateValley } from './valley'
 
 const attic = document.querySelector('.attic')
 const room = attic.querySelector('.room')
@@ -322,3 +323,6 @@ function start() {
 
 if (scene.complete && scene.naturalWidth) start()
 else scene.addEventListener('load', start, { once: true })
+
+const valley = document.querySelector('.valley')
+if (valley) animateValley(valley, reduced)

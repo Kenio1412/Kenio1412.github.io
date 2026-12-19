@@ -24,6 +24,17 @@
   background: linear-gradient(100deg, #2b1633a6, #7440389c, #37213d86);
 }
 .unlit .lamplight { opacity: 1; }
+/* Moonlight falling across the blanket and desk after lights-out. */
+[data-phase=midnight] .unlit .lamplight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  mask-image: linear-gradient(transparent 28%, #000 59% 72%, transparent 95%);
+  background:
+    radial-gradient(ellipse 11% 27% at 78% 67%, #b0c3fc30, transparent),
+    radial-gradient(ellipse 16% 26% at 50% 79%, #909afb31, transparent),
+    linear-gradient(136deg, transparent 65%, #8394e718 66% 69%, transparent 69.5% 70%, #8394e71a 71%, transparent 72%);
+}
 .room .object {
   position: absolute;
   border: none;
@@ -53,22 +64,62 @@
 .sash { left: 69%; top: 8%; width: 28%; height: 53%; }
 .notebook { left: 31.6%; top: 76.5%; width: 16.7%; height: 11%; }
 .tapestry { left: 49%; top: 14%; width: 6%; height: 22%; }
-#explore {
+.notebook::before {
+  content: "";
   position: absolute;
-  bottom: 5%;
-  left: var(--gutter);
-  z-index: 2;
-  border: 1px solid #ffc16b80;
-  background: #210e19d9;
-  padding: 6px 13px;
-  color: #ffe4ae;
-  font: 500 clamp(13px, 1vw, 17px)/1.6 system-ui;
-  letter-spacing: .06em;
-  cursor: pointer;
-  box-shadow: 2px 3px #17081566;
+  width: 12%;
+  aspect-ratio: 1;
+  right: 15%;
+  top: -5%;
+  background: #fff8c2;
+  clip-path: polygon(43% 0,57% 0,57% 27%,70% 27%,70% 40%,100% 40%,100% 59%,70% 59%,70% 73%,57% 73%,57% 100%,43% 100%,43% 73%,30% 73%,30% 59%,0 59%,0 40%,30% 40%,30% 27%,43% 27%);
+  animation: glint 8s steps(9) 2 both;
 }
-#explore img { height: 1.35em; vertical-align: middle; margin-right: 7px; }
-#explore:hover { border-color: #ffcc89; color: #fff1c5; }
+.notebook { filter: drop-shadow(0 0 4px #ff9f00); }
+.notebook:is(:hover, :focus-visible)::before { animation: none; }
+.notebook:is(:hover, :focus-visible)::after { display: none; }
+@keyframes glint {
+  0%, 30%, 100% { opacity: 0; transform: scale(.1); }
+  12%, 18% { opacity: 1; transform: scale(1); }
+}
+
+#explore, .room-panel button:not(.shut) {
+  clip-path: polygon(0 6px,3px 6px,3px 3px,6px 3px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 3px) calc(100% - 6px),calc(100% - 3px) calc(100% - 3px),calc(100% - 6px) calc(100% - 3px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 6px),0 calc(100% - 6px));
+}
+#explore:not([hidden]) { display: flex; }
+#explore {
+  align-items: center;
+  gap: .6em;
+  min-height: 44px;
+  margin-top: 1.65vw;
+  border: 0;
+  padding: .8em 1.24em .98em 1em;
+  background: linear-gradient(#ffe293 0 9%, #ffc96d 10%, #ffb552 85%, #cf6726 86% 95%, #873419 96%);
+  box-shadow: inset 3px 0 #ffde85, inset -3px 0 #e08636;
+  cursor: pointer;
+  color: #502112;
+  font: 650 clamp(14px, 1.14vw, 22px)/1.25 system-ui;
+  letter-spacing: .09em;
+  text-shadow: 0 1px #fff1b877;
+  transition: transform .2s, filter .2s;
+}
+#explore img { width: 1.1em; filter: drop-shadow(0 1px #ffe686); }
+#explore::after {
+  content: "";
+  height: .7em;
+  width: .47em;
+  margin-left: .3em;
+  background: currentColor;
+  clip-path: polygon(0 0,33% 0,33% 20%,66% 20%,66% 40%,100% 40%,100% 60%,66% 60%,66% 80%,33% 80%,33% 100%,0 100%,0 80%,33% 80%,33% 60%,66% 60%,66% 40%,33% 40%,33% 20%,0 20%);
+}
+#explore:is(:hover, :focus-visible) { filter: brightness(1.12); transform: translateY(-2px); }
+#explore:focus-visible { outline: 3px solid #58231c; outline-offset: -6px; }
+#explore:active { transform: translateY(2px); }
+[data-phase=midnight] .unlit + .greeting #explore {
+  background: linear-gradient(#fff0c9 0 8%, #ead5b9 9%, #d7bae0 84%, #957399 86% 96%, #6a5269 96%);
+  box-shadow: inset 3px 0 #f2dee4, inset -3px 0 #c297b0;
+  color: #3e2035;
+}
 dialog.room-panel, dialog.stationery {
   max-width: calc(100vw - 32px);
   max-height: 90dvh;
@@ -91,8 +142,14 @@ dialog button {
 }
 dialog button:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
 dialog .shut { position: absolute; right: 6px; top: 4px; z-index: 1; font: 26px/1 system-ui; width: 42px; height: 42px; }
-.room-panel { width: 440px; background: #31171e; color: #ffebbf; }
-.room-panel h2 { font-size: 1.35em; }
+.room-panel { width: 440px; background: linear-gradient(160deg, #3e1c23, #29121e); color: #ffebbf; }
+.room-panel h2 { font-size: 1.35em; display: flex; align-items: center; gap: .55em; }
+.room-panel h2::before {
+  content: "";
+  background: url(/images/acorn.png) center / contain no-repeat;
+  width: 1.05em;
+  height: 1.35em;
+}
 .room-panel h3 { margin: 24px 0 0; font-size: 1em; color: #e8b68a; }
 .room-actions, .weather-options {
   display: grid;
@@ -101,7 +158,14 @@ dialog .shut { position: absolute; right: 6px; top: 4px; z-index: 1; font: 26px/
   gap: 9px;
 }
 .weather-options { grid-template-columns: repeat(3, 1fr); }
-.room-panel button:not(.shut) { background: #4c2526; border: 1px solid #8f4b34; min-height: 42px; }
+.room-panel button:not(.shut) {
+  background: #4c2526;
+  border: 1px solid #8f4b34;
+  min-height: 44px;
+  box-shadow: inset 0 2px #f9ac6119, inset 0 -3px #35111a70;
+  outline-offset: -4px;
+}
+.room-panel button:not(.shut):hover { background: #7e402d; color: #fff0b5; }
 .room-panel button:hover { color: #ffc575; }
 .room-panel button[aria-pressed=true] { background: #ffca83; color: #421e18; }
 .stationery {
@@ -144,7 +208,6 @@ dialog .shut { position: absolute; right: 6px; top: 4px; z-index: 1; font: 26px/
 #letter img { width: 32px; }
 #letter h2 { font-size: 1.32em; margin: 10px 0 18px; }
 #letter .signed { text-align: right; background: none; margin: 0; }
-.recent { position: relative; }
 .track {
   position: absolute;
   z-index: 1;
@@ -164,10 +227,7 @@ dialog .shut { position: absolute; right: 6px; top: 4px; z-index: 1; font: 26px/
 }
 @keyframes step-in { from { opacity: 0; scale: .5; } }
 @media (max-width: 680px) {
-  .room { transition: left .55s ease, transform .55s ease; }
-  .attic.desk-view .room { left: 34%; transform: translateX(-34%); }
-  .attic.desk-view .greeting, .attic.desk-view::after { visibility: hidden; }
-  .attic:not(.desk-view) :is(.lamp, .notebook, .tapestry), .attic.desk-view :is(.sash,.cat) { visibility: hidden; }
+  #explore { padding: .77em 1em 1em .9em; }
   .binding { display: block; }
   .cover { padding: 16px 34px 8px 12px; display: flex; align-items: center; justify-content: space-between; border: 0; }
   .cover h2 { font-size: 1.12em; }
@@ -176,9 +236,21 @@ dialog .shut { position: absolute; right: 6px; top: 4px; z-index: 1; font: 26px/
   .turn { padding: 8px; font-size: .92em; }
   .room-actions { gap: 6px; }
 }
+@media (max-width: 539px), (max-width: 680px) and (max-aspect-ratio: 4/3) {
+  .room { transition: left .55s ease, transform .55s ease; }
+  .attic.desk-view .room { left: 34%; transform: translateX(-34%); }
+  #explore { margin-top: 5vw; font-size: clamp(14px, 3.5vw, 18px); }
+  .attic.desk-view .greeting { top: 5%; transform: none; }
+  .attic.desk-view .greeting :is(h1, p) { display: none; }
+  .attic.desk-view #explore { margin-top: 0; }
+  .attic.desk-view #explore::after { order: -1; transform: rotate(180deg); margin: 0; }
+  .attic.desk-view::after, .attic.desk-view #explore img { display: none; }
+  .attic:not(.desk-view) :is(.lamp, .notebook, .tapestry),
+  .attic.desk-view :is(.sash, .cat, .keepsakes) { visibility: hidden; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .room, .lamplight { transition: none; }
-  #journal[open], .track { animation: none; }
+  .room, .lamplight, #explore { transition: none; }
+  #journal[open], .track, .notebook::before { animation: none; }
 }
 .room[data-weather=sun]::before {
   content: "";

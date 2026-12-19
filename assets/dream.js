@@ -141,7 +141,7 @@ export function setupDream(room, effects, deskView) {
   icon(secret.querySelector('canvas').getContext('2d'), 'key', 2, 3, 3)
   journal.querySelector('#find-acorn').onclick = () => {
     journal.close()
-    deskView(matchMedia('(max-width: 680px)').matches)
+    deskView(true)
     sparkle(tapestry)
     tapestry.focus({ preventScroll: true })
   }
@@ -152,7 +152,7 @@ export function setupDream(room, effects, deskView) {
       state.boarded = 1
       save()
     }
-    deskView(matchMedia('(max-width: 680px)').matches)
+    deskView(true)
     depart(room, () => {
       deskView(false)
       board()

@@ -17,20 +17,28 @@
       <button class="object tapestry" data-action="letter" aria-label="打开橡果挂毯上的信" hidden></button>
       <button class="cat" type="button" aria-label="摸摸窗台上的橘猫" hidden></button>
     </div>
-    <div class="wide greeting">
+    <div class="greeting">
       <h1>Kenio's<br>Room<span aria-hidden="true" class="spark"></span></h1>
       <p>你好，我是 Kenio。</p>
+      <button type="button" id="explore" aria-haspopup="dialog" hidden><img src="/images/acorn.png" alt=""><span>探索阁楼</span></button>
     </div>
-    <button id="explore" aria-haspopup="dialog" hidden><img src="/images/acorn.png" alt="">探索阁楼</button>
   </section>
   {{ partial "room-dialogs.html" . }}
   {{ partial "dream.html" . }}
-  <section class="wide recent">
+  {{ $posts := where site.RegularPages "Section" "posts" }}
+  {{ $recent := first 5 $posts.ByDate.Reverse }}
+  <section class="recent" aria-labelledby="recent-title">
     <div class="section-heading">
-      <h2><img src="/images/book.png" alt="">最近文章</h2>
-      <a class="more" href="/posts/">全部文章 <span aria-hidden="true">→</span></a>
+      <h2 id="recent-title"><img src="/images/book.png" alt="">最近文章</h2>
+      <a class="more" href="/posts/">全部文章</a>
     </div>
-    {{ $posts := where site.RegularPages "Section" "posts" }}
-    {{ partial "entries.html" (first 5 $posts.ByDate.Reverse) }}
+    {{ with $recent }}
+      {{ partial "featured.html" (index . 0) }}
+    {{ else }}
+      {{ partial "empty.html" "还没有文章" }}
+    {{ end }}
   </section>
+  {{ with after 1 $recent }}
+    <div class="wide older">{{ partial "entries.html" . }}</div>
+  {{ end }}
 {{ end }}

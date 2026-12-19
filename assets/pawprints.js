@@ -92,7 +92,11 @@ export function createWalk(room, scene, reduced) {
         clearTimeout(returnTimer)
         returnTimer = setTimeout(goHome, 3500)
       }
-      print.onpointerenter = discover
+      // Touch sends pointerenter before the tap. Keep the print under the
+      // finger until click so the gesture cannot hit the scene underneath.
+      print.onpointerenter = event => {
+        if (event.pointerType === 'mouse') discover()
+      }
       print.onclick = discover
       trail.append(print)
       prints.push(print)
